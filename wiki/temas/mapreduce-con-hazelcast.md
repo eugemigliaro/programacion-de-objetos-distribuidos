@@ -132,3 +132,5 @@ Los enlaces a ambos templates se preservaron sin descargar su contenido. [HZ-R02
 ### TPE2
 
 El segundo trabajo práctico especial aplica este modelo a servicios de trenes de Suiza y Bélgica, con seis queries resueltas con uno o más jobs sobre Hazelcast 3.8.6. [HZ-E01] Ver [TPE2: servicios de trenes](tpe2-servicios-de-trenes.md).
+
+Resoluciones propias de los ejercicios de MapReduce I y II: [`practica/07-mapreduce/`](../../practica/07-mapreduce/).

@@ -112,3 +112,5 @@ Todo objeto guardado en una colección distribuida viaja por la red, así que de
 | 4 | Clonar el repositorio del ejercicio, ajustar el `hazelcast.xml` del módulo server y comprobar el cluster. [HZ-T01, p. 56] [HZ-R01] |
 
 El enlace al repositorio del ejercicio 4 se preservó sin descargar su contenido. [HZ-R01]
+
+Resolución propia de los ejercicios 3 y 4: [`practica/06-hazelcast/`](../../practica/06-hazelcast/).

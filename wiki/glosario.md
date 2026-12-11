@@ -1,6 +1,6 @@
 # Glosario
 
-Definiciones breves de la primera unidad. Los enlaces llevan al apunte temático donde se desarrolla cada concepto.
+Definiciones breves de cada unidad. Los enlaces llevan al apunte temático donde se desarrolla cada concepto.
 
 - **Acción atómica:** operación sin estado intermedio observable; `++` no es atómica aunque la variable sea `volatile`. [PC-T02, p. 15] Véase [Thread safety y coordinación](temas/thread-safety-y-coordinacion.md#accesos-compartidos-y-happens-before).
 - **Bloqueo (*lock*):** mecanismo de exclusión que permite que un solo thread posea un recurso protegido; los monitores de Java son reentrantes para su dueño. [PC-T02, p. 17]
@@ -111,3 +111,30 @@ Definiciones breves de la primera unidad. Los enlaces llevan al apunte temático
 - **WebSocket:** conexión permanente y *full duplex* entre cliente y servidor. [API-T02, p. 31]
 - **WSDL:** contrato XML de un servicio SOAP: tipos, mensajes, `portType`, `binding` y `service`. [API-T01, p. 26] [API-T01, p. 27]
 - **XSD:** esquema XML que define los campos, tipos y restricciones de los mensajes. [API-T01, p. 29]
+
+## NoSQL
+
+- **Base columnar:** base que guarda los datos por columna en lugar de por fila; reduce el I/O de las queries analíticas y comprime mejor. [NS-T01, p. 38] [NS-T01, p. 39] Véase [NoSQL](temas/nosql.md#almacenamiento-columnar).
+- **Clustering column:** parte de la *primary key* de Cassandra que ordena los datos dentro de una partición y permite consultas por rango. [NS-T01, p. 62]
+- **Familia de columnas:** agrupación de columnas de HBase que se declara en el esquema; las columnas de cada familia se agregan dinámicamente. [NS-T01, p. 43]
+- **LSM Tree:** índice que combina una estructura en memoria y otra en disco, orientado a cargas de escritura altas. [NS-T01, p. 11]
+- **Partition key:** parte de la *primary key* de Cassandra que determina qué nodo es dueño de la fila y dónde están sus réplicas. [NS-T01, p. 60]
+- **Persistencia políglota:** uso de varias bases de datos en un mismo sistema, cada una para el caso de uso que mejor resuelve. [NS-T01, p. 89]
+- **Teorema CAP:** un sistema distribuido no puede garantizar a la vez consistencia, disponibilidad y tolerancia a particiones. [NS-T01, p. 8]
+- **Tombstone:** marca de borrado lógico de HBase; el registro se elimina físicamente en la compactación. [NS-T01, p. 46]
+
+## Procesamiento distribuido y streaming
+
+- **Arquitectura kappa:** un único camino de procesamiento en streaming que sirve tanto para los resultados históricos como para los actuales. [PD-T01, p. 41] Véase [Procesamiento distribuido y streaming](temas/procesamiento-distribuido-y-streaming.md#arquitectura-kappa).
+- **Arquitectura lambda:** arquitectura con capa batch, capa de tiempo real y capa de servicio que combina ambos resultados. [PD-T01, p. 40]
+- **Bolt:** componente de Storm que consume un stream, transforma los mensajes y puede emitir en otro stream. [PD-T01, p. 44]
+- **Broker:** nodo de un cluster de Kafka. [PD-T01, p. 60]
+- **Consumer group:** grupo de consumidores de Kafka; cada mensaje del tópico llega a un consumidor de cada grupo. [PD-C01]
+- **Event time / processing time:** momento en que ocurrió un evento y momento en que se procesa, respectivamente; importan para las ventanas temporales. [PD-T01, p. 34]
+- **Log:** secuencia de eventos ordenada y *append-only* en la que cada evento recibe un número de secuencia. [PD-T01, p. 55]
+- **Offset:** posición del último mensaje leído por un consumidor en una partición de Kafka. [PD-T01, p. 63]
+- **RDD:** *resilient distributed dataset*, la colección distribuida sobre la que opera Spark. [PD-T01, p. 51]
+- **Spout:** fuente de datos de una topología de Storm. [PD-T01, p. 44]
+- **Stream:** flujo constante de datos que no termina ni se interrumpe. [PD-T01, p. 29]
+- **Tópico:** conjunto lógico de mensajes de Kafka, dividido en particiones. [PD-T01, p. 60]
+- **Windowing:** partición de un stream en batches discretos para calcular métricas por período. [PD-T01, p. 33]

@@ -1,0 +1,63 @@
+### Kafka Demo Requests
+# This file contains example requests to interact with the Kafka demo application.
+# You can run these requests directly from your IDE if it supports .http files (like IntelliJ IDEA or VS Code with the REST Client extension).
+
+# ------------------------------------------------------------------------------
+# EXAMPLE 1: Sending simple String messages
+# ------------------------------------------------------------------------------
+
+###
+# 1.1 Send a simple String message
+# The StringProducer will send the message to the 'messages.string' topic.
+#
+# Expected behavior in the application logs:
+# - The `StringConsumer` will log the received string message.
+POST http://localhost:9000/kafka/publish/string?message=Hello Kafka!
+
+###
+# 1.2 Send another String message
+POST http://localhost:9000/kafka/publish/string?message=This is a simple string example.
+
+
+# ------------------------------------------------------------------------------
+# EXAMPLE 2: Sending User objects (JSON) and testing filters
+# ------------------------------------------------------------------------------
+
+###
+# 2.1 Send a User that should NOT pass the filter (age <= 30)
+#
+# Expected behavior in the application logs:
+# - The `UserConsumer` (in group 'group_id') will ALWAYS log this user.
+# - The `FilteredUserConsumer` (in group 'group_id_filtered') will IGNORE this user because age is not > 30.
+POST http://localhost:9000/kafka/publish/user
+Content-Type: application/json
+
+{
+  "name": "Peter",
+  "age": 25
+}
+
+###
+# 2.2 Send a User that SHOULD pass the filter (age > 30)
+#
+# Expected behavior in the application logs:
+# - The `UserConsumer` (in group 'group_id') will log this user.
+# - The `FilteredUserConsumer` (in group 'group_id_filtered') will ALSO log this user because age > 30.
+POST http://localhost:9000/kafka/publish/user
+Content-Type: application/json
+
+{
+  "name": "Sophia",
+  "age": 42
+}
+
+###
+# 2.3 Send another User that should NOT pass the filter
+POST http://localhost:9000/kafka/publish/user
+Content-Type: application/json
+
+{
+  "name": "Chris",
+  "age": 30
+}
+

@@ -66,3 +66,5 @@ Las variantes `Async` permiten desplazar la continuación a otro thread, usando 
 El TP pide paralelizar notificaciones con `parallelStream` y luego con `CompletableFuture`, manteniendo independiente la notificación a marketing. [PC-P03, p. 1] [PC-P03, p. 2] También retoma el contador de archivos: crea futuros separados para cantidad de líneas y tamaño, los combina en una línea de salida y acumula resultados al completar cada archivo. [PC-P03, p. 2]
 
 El proyecto `PC-C03` ofrece puntos de partida para probar inmutabilidad, pub/sub, `parallelSort` y tareas programadas. [PC-C03] El proyecto previo `PC-C02` agrega ejemplos ejecutables de creación, composición, combinación y manejo de errores de `CompletableFuture`. [PC-C02]
+
+Resolución propia de los ejercicios 1 a 4 de la presentación: [`practica/03-concurrency-iii/`](../../practica/03-concurrency-iii/).

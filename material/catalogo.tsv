@@ -33,3 +33,6 @@ HZ-E01	entrega	Trabajo Práctico Especial 2: Servicios de Trenes	material/catedr
 HZ-D01	dataset	Dataset del TPE2: estaciones de Suiza (stationsCH)	material/catedra/practica/stationsCH.csv		2026	vigente	stationsCH.csv
 HZ-D02	dataset	Dataset del TPE2: estaciones de Bélgica (stationsBE)	material/catedra/practica/stationsBE.csv		2026	vigente	stationsBE.csv
 HZ-R04	referencias	Repositorio template del TPE2	material/catedra/referencias/linktemplaterepotpe2.txt		2026	vigente	linktemplaterepotpe2.txt
+PD-T01	teoria	Procesamiento distribuido II: Hadoop, streaming, arquitecturas lambda y kappa, y Kafka	material/catedra/teoria/Procesamiento Distribuido II.pdf	82	2026	vigente	Procesamiento Distribuido II.pdf
+NS-T01	teoria	Introducción a las herramientas NoSQL	material/catedra/teoria/NO SQL (1).pdf	90	2026	vigente	NO SQL (1).pdf
+PD-C01	codigo-apoyo	Proyecto de apoyo: kafka-demo (Spring Kafka)	material/catedra/practica/kafka-demo.zip		2026	vigente	kafka-demo.zip

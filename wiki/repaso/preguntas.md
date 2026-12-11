@@ -119,6 +119,28 @@ Intentá responder sin mirar el apunte. Las respuestas breves y trazables están
 83. ¿Cómo deben llamarse el cluster y las colecciones de Hazelcast, y por qué?
 84. ¿Qué tres análisis de tiempos pide el informe?
 
+## NoSQL
+
+85. ¿Por qué, según el teorema CAP, un store que escala horizontalmente termina eligiendo entre consistencia y disponibilidad?
+86. ¿Por qué un LSM Tree favorece la escritura y qué penalidad paga en la lectura?
+87. ¿Qué no se puede hacer con el valor de un key-value store que sí se puede hacer en un store de documentos?
+88. ¿Qué semántica de entrega tiene el pub/sub de Redis?
+89. ¿Por qué una base columnar conviene para queries analíticas?
+90. ¿Qué pasa en HBase cuando se borra un registro y cuándo desaparece físicamente?
+91. ¿Por qué en Cassandra se diseña una tabla por consulta?
+92. ¿Qué rol cumplen la *partition key* y la *clustering column* en Cassandra?
+
+## Procesamiento distribuido y streaming
+
+93. ¿Cuáles son las dos críticas a Hadoop que motivan los frameworks posteriores?
+94. ¿Qué ventajas trae guardar eventos crudos como fuente de verdad y calcular vistas agregadas?
+95. ¿Qué capas tiene la arquitectura lambda y qué crítica le hace la kappa?
+96. En el *word count* de Storm, ¿por qué el bolt que cuenta usa *fields grouping* por palabra?
+97. ¿Qué desacopla un log central como Kafka entre productores y consumidores?
+98. ¿Qué determina la cantidad de particiones de un tópico y dónde se garantiza el orden?
+99. En `kafka-demo`, ¿por qué `UserConsumer` y `FilteredUserConsumer` reciben los dos cada mensaje de `users`?
+100. En `kafka-demo`, ¿qué usuarios procesa `FilteredUserConsumer` y por qué el filtro devuelve `true` para edad ≤ 30?
+
 ## Respuestas breves
 
 1. La concurrencia permite avances solapados; el paralelismo exige ejecución simultánea, normalmente sobre varios núcleos. [PC-T01, p. 18]
@@ -205,3 +227,19 @@ Intentá responder sin mirar el apunte. Las respuestas breves y trazables están
 82. Inicio y fin de la lectura (el fin incluye la subida al cluster) e inicio y fin de cada job (el fin del último incluye la escritura de la respuesta), con formato `dd/MM/yyyy HH:mm:ss:SSS`. [HZ-E01]
 83. Deben empezar con `g` y el número de grupo, para no chocar con las colecciones de otros grupos que prueban en la misma red. [HZ-E01]
 84. Tiempos según la cantidad de nodos (hasta cinco), con y sin combiner, y con y sin una optimización elegida por el grupo. [HZ-E01]
+85. Porque la tolerancia a particiones es obligatoria al distribuir, y de las tres propiedades sólo se pueden garantizar dos. [NS-T01, p. 8]
+86. Porque escribe primero en una estructura en memoria; la lectura tiene que consultar las dos estructuras, y los Bloom filters reducen ese costo. [NS-T01, p. 11]
+87. Filtrar o actualizar por partes del valor: en un key-value store el valor es opaco. [NS-T01, p. 13] [NS-T01, p. 65]
+88. *Fire and forget*, con semántica at-most-once: un mensaje se entrega como mucho una vez. [NS-T01, p. 36]
+89. Porque lee sólo las columnas que la query necesita, sin *full scan*, y comprime mejor datos homogéneos. [NS-T01, p. 38]
+90. Se escribe un *tombstone* en el MemStore; el registro se elimina físicamente en la compactación. [NS-T01, p. 46]
+91. Porque el `WHERE` sólo admite campos de la *primary key*, así que cada patrón de consulta necesita su propia clave, aunque se dupliquen datos. [NS-T01, p. 57] [NS-T01, p. 58]
+92. La *partition key* decide qué nodo es dueño de la fila y dónde están sus réplicas, y se busca por igualdad; la *clustering column* ordena dentro de la partición y permite rangos. [NS-T01, p. 60] [NS-T01, p. 62]
+93. Hay problemas difíciles de expresar como MapReduce, y persistir en disco cada etapa intermedia lo vuelve lento. [PD-T01, p. 9]
+94. Desacoplamiento, performance de lectura y escritura, escalabilidad *append-only*, flexibilidad para nuevas vistas y recuperación ante errores recalculando. [PD-T01, p. 36]
+95. *Input buffer*, *master dataset*, *batch layer*, *real time layer* y *serving layer*; kappa critica tener el mismo cálculo en dos *code bases*. [PD-T01, p. 40] [PD-T01, p. 41]
+96. Para que todas las ocurrencias de una misma palabra lleguen al mismo worker y el conteo sea correcto. [PD-T01, p. 49]
+97. El productor publica y se desentiende; el consumidor lee a su ritmo y sólo depende del formato del evento. [PD-T01, p. 56]
+98. La cantidad de particiones fija el paralelismo; el orden se garantiza sólo dentro de una partición. [PD-T01, p. 63]
+99. Porque están en grupos distintos (`group_id` y `group_id_filtered`), y cada grupo recibe todos los mensajes del tópico. [PD-C01]
+100. Los mayores de 30; `RecordFilterStrategy` descarta el registro cuando devuelve `true`. [PD-C01]

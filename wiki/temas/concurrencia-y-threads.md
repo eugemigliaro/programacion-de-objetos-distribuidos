@@ -52,6 +52,8 @@ El TP propone:
 
 El proyecto de apoyo `PC-C01` aporta un `GenericService`, tests iniciales y esqueletos incompletos para continuar los ejercicios. [PC-C01]
 
+Resolución propia de los ejercicios 1 a 4 de la presentación: [`practica/01-threads/`](../../practica/01-threads/).
+
 ## Conexiones
 
 - El estado compartido entre threads conduce a los problemas de [thread safety y coordinación](thread-safety-y-coordinacion.md).

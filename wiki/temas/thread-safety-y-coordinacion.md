@@ -54,6 +54,8 @@ El TP pide justificar la equivalencia entre un método estático `synchronized` 
 
 Como criterio transversal, no alcanza con preguntar “¿hay un lock?”: hay que verificar que todos los accesos al mismo invariante usen el mismo mecanismo, que el monitor no cambie de identidad, que el orden de adquisición sea consistente y que ninguna espera pueda quedar sin salida.
 
+Resolución propia de los ejercicios 1 a 3 de la presentación: [`practica/02-thread-safety/`](../../practica/02-thread-safety/).
+
 ## Conexiones
 
 - Los mecanismos básicos de ejecución están en [Concurrencia y threads](concurrencia-y-threads.md).

@@ -124,6 +124,8 @@ El proyecto de apoyo es Spring Boot 3.0.5 con Java 17 y los starters de GraphQL,
 
 Ejercicios: consultar posts pidiendo `id` y `title`; implementar el query resolver y agregar el autor; implementar el field resolver del autor; implementar el batch loading y comprobar el llamado optimizado; implementar la mutación de posts. [API-T02, p. 12] [API-T02, p. 16] [API-T02, p. 19] [API-T02, p. 23] [API-T02, p. 27]
 
+Resolución propia de los ejercicios 2 a 5 (*query resolver*, *batch mapping* del autor y mutación): [`practica/05-graphql/`](../../practica/05-graphql/).
+
 ## APIs de eventos
 
 En las APIs *event driven*, la comunicación con el cliente se inicia cuando ocurre el evento. [API-T02, p. 29]

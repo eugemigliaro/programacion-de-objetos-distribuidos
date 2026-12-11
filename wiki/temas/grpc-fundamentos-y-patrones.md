@@ -73,3 +73,4 @@ El primer TP pide corregir contratos `.proto` y construir un servicio unario con
 
 Los repositorios `sockets`, `greeter` y `user` aparecen en el listado provisto por la cátedra. El archivo se preservó como referencia sin descargar ni evaluar el contenido remoto. [GR-R01]
 
+Resoluciones propias sobre los templates `sockets`, `greeter` y `user` (ejercicios de gRPC I y II): [`practica/04-sockets-y-grpc/`](../../practica/04-sockets-y-grpc/).

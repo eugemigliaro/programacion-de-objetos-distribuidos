@@ -1,6 +1,6 @@
 # Wiki de la materia
 
-Este es el índice del conocimiento canónico compilado de Programación de Objetos Distribuidos. El material incorporado cubre programación concurrente con Java, fundamentos de sistemas distribuidos, gRPC, Protocol Buffers, streaming, el TPE1 de gestión de equipajes, almacenamiento distribuido con Hazelcast, MapReduce, el TPE2 de servicios de trenes y estilos alternativos de API.
+Este es el índice del conocimiento canónico compilado de Programación de Objetos Distribuidos. El material incorporado cubre programación concurrente con Java, fundamentos de sistemas distribuidos, gRPC, Protocol Buffers, streaming, el TPE1 de gestión de equipajes, almacenamiento distribuido con Hazelcast, MapReduce, el TPE2 de servicios de trenes, estilos alternativos de API, bases NoSQL y procesamiento distribuido con streaming y Kafka. Las resoluciones propias de los ejercicios de las presentaciones están en [`practica/`](../practica/README.md).
 
 ## Navegación
 
@@ -22,6 +22,8 @@ Este es el índice del conocimiento canónico compilado de Programación de Obje
 - [MapReduce con Hazelcast](temas/mapreduce-con-hazelcast.md): modelo map/sort/reduce, API de jobs, key predicate, combiner, collator, `HazelcastInstanceAware` y ejercicios.
 - [TPE2: servicios de trenes](temas/tpe2-servicios-de-trenes.md): datasets de Suiza y Bélgica, las seis queries MapReduce, invocación, informe, entrega y cronograma.
 - [APIs alternativas](temas/apis-alternativas.md): tira de bytes, SOAP/WSDL, REST/HATEOAS, GraphQL con resolvers y batch loaders, y APIs de eventos.
+- [NoSQL](temas/nosql.md): CAP, consistencia eventual, LSM Trees, Redis, almacenamiento columnar con HBase y Cassandra, MongoDB, grafos y Elasticsearch.
+- [Procesamiento distribuido y streaming](temas/procesamiento-distribuido-y-streaming.md): ecosistema Hadoop (Flume, Pig, Hive), streams y ventanas, arquitecturas lambda y kappa, Storm, Spark, el log y Kafka, y el proyecto `kafka-demo`.
 
 ## Material incorporado
 
@@ -61,7 +63,12 @@ Este es el índice del conocimiento canónico compilado de Programación de Obje
 | `API-T01` | Teoría | APIs alternativas 1 | Tira de bytes, SOAP y REST sobre un servicio común, 63 páginas. |
 | `API-T02` | Teoría | APIs alternativas 2 | GraphQL y APIs de eventos, 35 páginas. |
 | `API-C01` | Código de apoyo | Proyecto `graphql-intro` | Spring for GraphQL con esquema, DAOs en memoria y controladores para los ejercicios. |
+| `NS-T01` | Teoría | Introducción a las herramientas NoSQL | CAP, key-value (Redis), columnar (HBase, Cassandra), documentos (MongoDB), grafos y búsqueda, 90 páginas. |
+| `PD-T01` | Teoría | Procesamiento distribuido II | Hadoop y su ecosistema, streaming, lambda/kappa, Storm, Spark y Kafka, 82 páginas; créditos de 2022. |
+| `PD-C01` | Código de apoyo | Proyecto `kafka-demo` | Spring Kafka con productores de strings y JSON, grupos de consumidores, filtro y Kafdrop en Docker Compose. |
 
 Los PDFs están disponibles como originales preservados y como texto extraído página por página. Los ZIP se preservan como originales y tienen una copia descomprimida regenerable en `material/extraido/` para permitir búsquedas sobre el código. Los listados y archivos de enlaces se mantienen como fuentes textuales oficiales; su contenido remoto no fue incorporado. El archivo `hazelcast.xml` ya es buscable como texto. El jar de Hazelcast es una biblioteca binaria: se preserva con su checksum, pero no tiene derivado. La copia descomprimida de `graphql-intro` omite el wrapper de Maven y el `.gitignore` del proyecto.
+
+El proyecto `kafka-demo` llegó como carpeta, no como ZIP: el original catalogado (`PD-C01`) es un ZIP armado localmente con esos mismos archivos, y `material/extraido/PD-C01/` tiene la copia buscable sin el wrapper de Maven. La presentación de NoSQL (`NS-T01`) se tomó del repositorio personal `POD-ITBA`; sus otras 17 presentaciones eran idénticas, byte a byte, a fuentes ya catalogadas y no se duplicaron.
 
 La consigna del TPE2 es un Markdown con la foto de portada embebida en base64; `material/extraido/HZ-E01.txt` es una copia sin esa imagen, para que las búsquedas no devuelvan ruido. Los CSV de estaciones del TPE2 se versionan porque son chicos. Los ZIP de servicios (`trainsCH.csv.zip`, `trainsBE.csv.zip`) no se versionan ni se catalogan: viven en `laboratorio/tpe2/data/`, ignorado por git, y `laboratorio/tpe2/README.md` registra su procedencia y sus checksums.
