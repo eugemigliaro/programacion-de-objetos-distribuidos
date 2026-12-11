@@ -4,6 +4,7 @@ Este es el índice del conocimiento canónico compilado de Programación de Obje
 
 ## Navegación
 
+- [Apuntes para el final](apuntes/README.md): doce apuntes para estudiar la materia de cero, en orden, con autoevaluación.
 - [Glosario](glosario.md)
 - [Dudas y conflictos](dudas-y-conflictos.md)
 - [Preguntas de repaso](repaso/preguntas.md)
