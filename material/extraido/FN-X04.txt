@@ -1,0 +1,256 @@
+FUENTE: FN-X04
+TITULO: Final 2023 2C: examen resuelto por un alumno
+ORIGINAL: material/externo/finales/pod-final-2023-2C.png
+NOTA: transcripción manual de una captura única (1788 x 9111 px) de la revisión
+de un examen en el Campus. Cada pregunta trae la consigna y "Su respuesta", que
+es la respuesta del alumno, no de la cátedra. La captura no muestra puntaje ni
+comentarios del corrector. El texto coincide casi palabra por palabra con la
+sección "2023 2C 2" del compilado FN-X02 (págs. 19 a 22), de donde sale la
+fecha; la única diferencia de fondo es la respuesta de la pregunta 4.
+
+Pregunta 1
+Indicar 3 características que deben cumplir las APIs REST
+Su respuesta
+1. Arquitectura cliente-servidor, el API funciona con un modelo request-response,
+   donde el cliente hace pedidos y el servidor los responde.
+2. Stateless: No se guarda estado en la conexión. Esto significa que cada pedido
+   tiene toda la información necesaria para que el servidor pueda responderlo,
+   incluyendo, por ejemplo, autenticación.
+3. Cacheable: Los recursos deben poder ser cacheables para evitar uso innecesario
+   de la red. Por ejemplo, para una imagen un servidor HTTP me puede decir "esta es
+   válida por 1 hora", tal que no tenga que volver a hacer el pedido por la misma
+   imagen en ese tiempo.
+
+Pregunta 2
+Una instancia de la siguiente clase se quiere usar para compartir entre threads,
+los potenciales valores de estados de una aplicación.
+Indicar, si existen, cuales son los riesgos de utilizar dicha instancia y las
+posibles soluciones para mitigar los problemas indicados.
+
+    public class States {
+        private final String[] states = new String[] { "UNK", "NEW", "RUNNING", "DONE" };
+        public String[] getStates() {
+            return states;
+        }
+    }
+
+Su respuesta
+El problema con este código es que por más que la variable `states` sea
+inmutable, el valor a la que esta apunta (un array en el heap) no lo es. Un
+thread podría modificar el estado, por ejemplo con
+`myStates.getStates()[0] = "Alfajor"`.
+La idea de este código era usar objetos inmutables, el problema es que que un
+campo sea final no necesariamente significa que sus contenidos sean inmutables.
+Para corregir esto, podemos reemplazar el `String[]` por, por ejemplo, una
+`List<String>` creada con `Collections.immutableList()`, tal de asegurarnos que
+ningun thread pueda modificar esa lista.
+
+Pregunta 3
+Que significa que un sistema distribuido sea elástico
+Su respuesta
+La elasticidad de un sistema distribuido refiere a su capacidad de agregar o
+remover nodos sin tener que apagar y volver a prender el sistema.
+Esto no es trivial, ya que, por ejemplo en una base de datos distribuidas,
+agregar un nodo significa que hay que asignarle particiones para ser dueño o
+réplica, o al remover un nodo hay que tomar las particiones de las que este era
+dueño y promover una réplica a ser el nuevo dueño.
+
+Pregunta 4
+En hazelcast por defecto ¿Cómo se selecciona al nodo dueño de una partición?
+Su respuesta
+El nodo master de un cluster se elije de forma simple; es el nodo con mayor
+antiguedad. Este nodo es el que elige qué nodo es dueño de cada partición, ya que
+guarda una tabla indicando estos datos, además de guardar qué nodos tienen
+réplicas de qué partición.
+Esta tabla es replicada a todos los nodos, tal que cuando un nodo cualquiera
+recibe un pedido de lectura o escritura, sepan hacia qué nodo dirigirlo.
+
+Pregunta 5
+Explique el concepto de Split Brain. ¿Puede ocurrir utilizando el framework
+Hazelcast? Si es así, ¿cómo?
+Su respuesta
+Split Brain ocurre cuando un cluster se divide en dos o más partes aisladas que
+no se puden ver mutuamente, típicamente por fallos en la red o caída de nodos.
+Esto causa que, en breve, "el grafo deje de ser conexo". Esto es un problema,
+porque cada parte aislada no puede saber si la otra parte sigue operando o no,
+entonces las partes sin master eligen un nuevo master, y lo que antes era un solo
+sistema autónomo ahora son varios.
+El problema ocurre cuando se recupera el estado de la red, ya que hasta entonces
+cada parte aislada puede haber aceptado pedidos de escrituras, resultando en
+estados distintos. Entonces, ¿Cómo debemos merge-ear los estados distintos?
+¿Quién será el nuevo nodo master del cluster reagrupado?
+Hazelcast tiene distintas formas de resolver esto. Por ejemplo, uno puede
+mantener el estado de la parte del cluster con más nodos, y que el nuevo master
+sea el nodo con mayor antiguedad.
+
+Pregunta 6
+Explicar la estrategia de Cassandra realiza la escritura y replicación de un dato
+Su respuesta
+Cassandra usa Consistent Hashing para distribuir los datos. Esto le permite, al
+momento de querer acceder a un dato, encontrar en qué nodo está usando nada más
+un hash de la partition key.
+Notar que esto permite que cualquier nodo responda un pedido de escritura, a
+diferencia de bases de datos como MongoDB donde las escrituras solo las puede
+realizar el master. En Cassandra no hay un nodo master.
+
+Pregunta 7
+Que es el factor de replicación y como puede afectar a la latencia y consistencia
+a la hora de realizar escrituras en una base de datos NoSQL
+Su respuesta
+El factor de replicación indica cuantas réplicas se harán de un dato/partición.
+Esto puede afectar la latencia porque, ¿Cuando se considera que un dato está
+escrito?
+Si un dato está escrito cuando lo recibe el nodo que tomó el pedido, entonces si
+dicho nodo crashea antes de mandarlo a otro, el dato se habrá perdido, por más
+que el cliente recibió una respuesta que lo hace creer que el dato está escrito.
+En este caso también puede ocurrir que el cliente intente leer el dato recién
+escrito y el sistema responda que el dato no existe. La latencia de respuesta
+será muy baja, pero la consistencia será mala.
+Entonces uno puede decir que el dato está escrito cuando tiene por lo menos una
+réplica, o cuando ya fue escrito en todas las réplicas que debe tener. Este
+último caso aumentará la latencia de escritura (tardará substancialmente más
+tiempo en dar el OK al cliente), pero dará mejor consistencia, ya que al recibir
+el cliente el OK ya sabemos que dicho dato está replicado y listo para ser leído.
+
+Pregunta 8
+Indicar si es correcto que en el siguiente código:
+
+    public class Servlet {
+      private Object lockCounterLock;
+      private int counter;
+      public void responseRequest(Request request) {
+        ...
+        synchronized (lockCounterLock) {
+          ...
+          counter ++;
+        }
+        ...
+      }
+      public synchronized int getCount(){
+        return counter;
+      }
+    }
+
+La instrucción
+    synchronized (lockCounterLock) {
+    ...
+    }
+indica que ningún otro código de la clase puede modificar la variable
+lockCounterLock
+Opciones: Verdadero / Falso. Opción marcada: Falso.
+
+Pregunta 9
+Vuelos
+Supongamos un dataset de movimientos de un aeropuerto (despegues y aterrizajes)
+que modela sus datos de la siguiente forma:
+  - id: identificador autogenerado
+  - tipo: Despegue o Aterrizaje.
+  - origen: Código del aeropuerto del cual despegó el vuelo.
+  - destino: Código del aeropuerto en el cual aterrizó el vuelo.
+Suponiendo que se quiere utilizar un proceso map reduce (que puede ser una cadena
+de procesos).
+En este proceso se recibe en el mapper inicial el id del movimiento como clave y
+el resto de los datos del registro como valor.
+Se pide sin codificar, indique en palabras
+Para cada job en la cadena
+  - ¿Cuáles serían el comportamiento del Mapper?
+  - ¿Cuál es la clave y el valor que emite Mapper?
+  - ¿Cuál sería el comportamiento del Reducer?
+  - ¿Cuál es la clave y el valor que emite Reducer?
+  - Indicar si hay que hacer un procesamiento posterior de los resultados
+Para el caso en que se quiera resolver la siguiente consulta:
+Top 10 aeropuertos destino con mayor cantidad de despegues que tienen como origen
+al aeropuerto EZE, ordenado descendente por cantidad de despegues
+Su respuesta
+Escribo un pseudocódigo para ayudar a la explicación:
+
+    function map(id, tipo, origen, destino) {
+      if (origen == "EZE" && tipo == "Despegue") {
+        emit(destino, 1);
+      }
+    }
+    function reduce(destino, values) {
+      let total = 0;
+      for elem in values {
+        total += elem;
+      }
+      return (destino, total);
+    }
+
+El mapper se fija, por cada movimiento, si el movimiento tiene origen en Ezeiza y
+es un despegue. Si lo es, entonces emite un par clave-valor donde la clave es el
+destino del movimiento, y el valor es 1. Por ejemplo:
+(id, tipo, origen, destino) => (lo que emite el mapper)
+map(0, "Despegue", "EZE", "ABC") => [("ABC", 1)]
+map(1, "Aterrizaje", "EZE", "ABC") => [] (nada)
+map(2, "Despegue", "MIA", "EZE") => []
+map(3, "Aterrizaje", "MIA", "EZE") => []
+map(4, "Despegue", "EZE", "DEF") => [("DEF", 1)]
+map(5, "Aterrizaje", "EZE", "DEF") => []
+map(6, "Despegue", "EZE", "ABC") => [("ABC", 1)]
+El reducer luego toma, por cada clave distinta emitida por los mappers, todos sus
+valores, y simplemente los suma, emitiendo un nuevo par clave-valor que consiste
+del destino como clave, y la suma como valor. Siguiendo el ejemplo:
+reduce("ABC", [1, 1]) => ("ABC", 2)
+reduce("DEF", [1]) => ("DEF, 1)
+Por último, se requiere post-procesamiento. Estas tuplas contienen, para cada
+aeropuerto, la cantidad de despegues provenientes de Ezeiza hacia dicho
+aeropuerto. Debemos entonces ordenarlas descendente por cantidad de despegues, y
+quedarnos con el aeropuerto de las top 10 tuplas.
+
+Pregunta 10
+Supongamos un dataset de molinetes de estaciones de subte de una ciudad que
+modela sus datos de la siguiente forma:
+  - id: identificador autogenerado
+  - estacion: Nombre de la estación donde se encuentra el molinete.
+  - linea: Nombre de la línea de subte a la cual pertenece la estación donde se
+    encuentra el molinete
+  - fechaHora: Fecha y hora de la medición del molinete
+  - pasajeros: Cantidad de pasajeros que pasaron por el molinete en la fecha
+    indicada
+donde existen hasta 24 registros por día para cada molinete (uno por hora).
+Suponiendo que se quiere utilizar un proceso mapreduce (que puede ser una cadena
+de procesos).
+En este proceso se recibe en el mapper inicial el id de la medición como clave y
+el resto de los datos del registro como valor.
+Se pide sin codificar, indique en palabras
+Para cada job en la cadena
+  - ¿Cuáles serían el comportamiento del Mapper?
+  - ¿Cuál es la clave y el valor que emite mapper?
+  - ¿Cuál sería el comportamiento del Reducer?
+  - ¿Cuál es la clave y el valor que emite Reducer?
+  - Indicar si hay que hacer un procesamiento posterior de los resultados
+Para el caso en que se quiera resolver la siguiente consulta:
+Estación con más pasajeros de cada línea de subte para el año 2021, indicando el
+nombre de la estación, el nombre de la línea y la cantidad total de pasajeros que
+pasaron por todos los molinetes de esa estación para el año 2021. El orden es
+alfabético por nombre de la línea.
+Su respuesta
+Escribo un pseudocódigo para ayudar a la explicación:
+
+    function map(id, estacion, linea, fechaHora, pasajeros) {
+      if (fechaHora >= "01/01/2021" && fechaHora <= "31/12/2021") {
+        emit(Pair(estacion, linea), pasajeros);
+      }
+    }
+    function reduce(estacion_y_linea, values) {
+      let total = 0;
+      for elem in values {
+        total += elem;
+      }
+      return (estacion_y_linea, total);
+    }
+
+El mapper toma cada dato de molinete y, si la fecha de este está dentro del año
+2021, emite un par clave-valor, donde la clave es compuesta, una tupla de la
+estación y la línea, y el valor es la cantidad de pasajeros. El reducer luego
+suma todos los valores de pasajeros para cada par estación-línea.
+Este mapreduce produce un par (estación-línea, totalPasajeros) por cada
+estación-línea presente. En breve, calcula el total de pasajeros para cada
+estación-línea. A continuación se requiere hacer un post-procesamiento, donde se
+toma cada uno de estos registros y nos quedamos, para cada línea, con la estación
+que tenga la mayor cantidad de pasajeros. Esas tuplas (línea, estación,
+totalPasajeros) luego deben ser ordenadas alfabéticamente por el nombre de la
+línea para producir el resultado final.
+Notar que si una estación no tiene ningún registro en el año 2021, esta no podrá
+aparecer en la lista de la salida.

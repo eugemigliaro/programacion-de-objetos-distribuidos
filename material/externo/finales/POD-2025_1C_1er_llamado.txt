@@ -1,0 +1,56 @@
+2025 1Q 1er llamado
+1. ¿Cuál es la utilidad del Batch Loader en GraphQL?
+
+2. Supongamos un dataset de árboles de una ciudad que modela sus datos de la siguiente forma:
+* id: identificador autogenerado
+* barrio: Nombre del barrio donde se encuentra el árbol.
+* calle: Nombre de la calle donde se encuentra el árbol
+* especie: Especie del árbol
+Suponiendo que se quiere utilizar un proceso mapreduce (que puede ser una cadena de procesos). En este proceso se recibe en el mapper inicial el id del árbol como clave y el resto de los datos del registro como valor. Se pide sin codificar, indique en palabras, para cada job en la cadena:
+1. ¿Cuáles serían el comportamiento del Mapper?
+2. ¿Cuál es la clave y el valor que emite mapper?
+3. ¿Cuál sería el comportamiento del Reducer?
+4. ¿Cuál es la clave y el valor que emite Reducer?
+Indicar si hay que hacer un procesamiento posterior de los resultados. Para el caso en que se quiera resolver la siguiente consulta: “El top ten de barrios con mayor cantidad de especies distintas ordenado descendente por cantidad.”
+
+
+3. ¿Qué es lo que se indica al decir que una base de datos provee consistencia eventual?
+
+4. ¿Las bases de datos Columnares por su manera de guardar son muy eficientes para qué tipo de consultas?
+
+5. Explique el concepto de Split Brain. ¿Puede ocurrir utilizando el framework Hazelcast? Si es así, ¿cómo?
+
+6. Indicar 3 características que deben cumplir las APIs REST
+
+7. ¿Cómo se produce un LiveLock?
+
+8. Para qué sirve un executorservice?
+
+9. 
+Supongamos un sitio de reviews de películas que modela sus datos:
+* id: identificador autogenerado
+* título: nombre de las películas.
+* director: Lista de los directores (cada uno un string de nombres y apellidos)
+* Protagonistas: Lista de protagonistas (cada uno un string de nombres y apellidos).
+* Género: Texto que indica el género principal de la película.
+* Clasificación: valor que indica si la película es apta para todo público o tiene alguna restricción.
+* Fecha de estreno.
+* Taquilla: Recaudación total de la película.
+* Reviews: Lista de reviews donde cada review tiene:
+    * username: identificador del usuario.
+    * rating: calificación numérica 1 a 10.
+    * comentario: texto libre para indicar razones de la calificación.
+    * likes: cantidad de likes dados por otros usuarios al review.
+Tener en cuenta que el nombre de una película puede aparecer muchas veces ya sea por remakes o por películas que simplemente se llaman igual.
+Suponiendo que se quiere utilizar un proceso map reduce (que puede ser una cadena de procesos). En este proceso se recibe en el mapper inicial el id de la película como clave y el resto de los datos del registro como valor.
+Se pide sin codificar, indique en palabras
+Para cada job en la cadena:
+1. ¿Cuáles serían el comportamiento del Mapper?
+2. ¿Cuáles es la clave y el valor que emite mapper?
+3. ¿Cuál sería el comportamiento del Reducer?
+4. ¿Cuáles es la clave y el valor que emite reducer?
+5. Indicar si hay que hacer un procesamiento posterior de los resultados.
+Para:
+Obtener el director más taquillero por década
+
+10. Explicar que implica la capacidad de elasticidad que puede tener un cluster de trabajo o store distribuido

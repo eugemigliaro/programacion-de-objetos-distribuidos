@@ -141,6 +141,19 @@ Intentá responder sin mirar el apunte. Las respuestas breves y trazables están
 99. En `kafka-demo`, ¿por qué `UserConsumer` y `FilteredUserConsumer` reciben los dos cada mensaje de `users`?
 100. En `kafka-demo`, ¿qué usuarios procesa `FilteredUserConsumer` y por qué el filtro devuelve `true` para edad ≤ 30?
 
+## Finales anteriores
+
+Preguntas tomadas en finales, en el formato del examen. El desarrollo y las fuentes están en [Examen final](../temas/examen-final.md).
+
+101. Indicá si `counter` está debidamente protegido en el `Servlet` que incrementa dentro de `synchronized (lockCounterLock)` y lo lee en un método `synchronized`. Justificá y proponé una solución.
+102. Una clase guarda los estados posibles en un `private final String[]` y lo devuelve en un getter. ¿Qué riesgo tiene compartirla entre threads y cómo se corrige?
+103. ¿Para qué sirve `reset()` en un combiner de Hazelcast?
+104. En Hazelcast, por defecto, ¿cómo se selecciona al nodo dueño de una partición?
+105. Para la consulta "estación con más pasajeros de cada línea en un año, ordenado por línea", ¿qué le falta a una cadena que sólo suma pasajeros por estación y línea?
+106. ¿Por qué no sirve un combiner que cuente cuando la consulta pide "cantidad de especies distintas por barrio"?
+107. ¿Qué significa que una API sea basada en eventos? Dá dos ejemplos.
+108. ¿Cómo afecta el factor de replicación a la latencia y a la consistencia de una escritura?
+
 ## Respuestas breves
 
 1. La concurrencia permite avances solapados; el paralelismo exige ejecución simultánea, normalmente sobre varios núcleos. [PC-T01, p. 18]
@@ -243,3 +256,11 @@ Intentá responder sin mirar el apunte. Las respuestas breves y trazables están
 98. La cantidad de particiones fija el paralelismo; el orden se garantiza sólo dentro de una partición. [PD-T01, p. 63]
 99. Porque están en grupos distintos (`group_id` y `group_id_filtered`), y cada grupo recibe todos los mensajes del tópico. [PD-C01]
 100. Los mayores de 30; `RecordFilterStrategy` descarta el registro cuando devuelve `true`. [PD-C01]
+101. No: la escritura usa el monitor de `lockCounterLock` y la lectura el de `this`, así que no hay *happens-before* entre ellas. Hay que usar el mismo lock, `final`, en los dos accesos. [PC-T02, p. 16] [PC-T02, p. 18]
+102. El campo es `final`, pero el arreglo es mutable y escapa por el getter: cualquier thread puede cambiar un elemento. Se corrige con una copia defensiva o una lista no modificable. [PC-T03, p. 5] [PC-T03, p. 7]
+103. La misma instancia procesa varios chunks de su clave: después de cada `finalizeChunk` hay que volver el acumulador a cero, o el chunk siguiente arrastra el parcial anterior. [HZ-T03, p. 11] [HZ-T03, p. 12]
+104. El nodo más antiguo es el coordinador: asigna dueño y backup de cada partición en la tabla de particiones y la distribuye a todos. [HZ-T01, p. 33] [HZ-T01, p. 34]
+105. Reagrupar por línea y quedarse con la estación de mayor total, con un segundo job o un post-procesamiento, antes de ordenar por línea. El corrector marcó exactamente esa omisión. [FN-X05] [HZ-T02, p. 24]
+106. Porque contar distintos no es sumable: dos chunks pueden tener la misma especie y se contaría dos veces. El combiner tiene que enviar conjuntos, y el reducer los une (inferencia a partir de que la salida del combiner es la entrada del reducer). [HZ-T03, p. 9]
+107. Que la comunicación se inicia cuando ocurre el evento y no con un pedido del cliente. Ejemplos: webhooks, WebSockets, Server-Sent Events, pub/sub con Kafka o RabbitMQ. [API-T02, p. 29] [API-T02, p. 30] [API-T02, p. 33]
+108. Cuantas más réplicas deban confirmar antes de responder, más latencia y más consistencia; confirmar antes es más rápido, pero arriesga perder datos ya confirmados. [HZ-T01, p. 9] [HZ-T01, p. 43] [NS-T01, p. 9]

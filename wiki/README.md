@@ -1,6 +1,6 @@
 # Wiki de la materia
 
-Este es el índice del conocimiento canónico compilado de Programación de Objetos Distribuidos. El material incorporado cubre programación concurrente con Java, fundamentos de sistemas distribuidos, gRPC, Protocol Buffers, streaming, el TPE1 de gestión de equipajes, almacenamiento distribuido con Hazelcast, MapReduce, el TPE2 de servicios de trenes, estilos alternativos de API, bases NoSQL y procesamiento distribuido con streaming y Kafka. Las resoluciones propias de los ejercicios de las presentaciones están en [`practica/`](../practica/README.md).
+Este es el índice del conocimiento canónico compilado de Programación de Objetos Distribuidos. El material incorporado cubre programación concurrente con Java, fundamentos de sistemas distribuidos, gRPC, Protocol Buffers, streaming, el TPE1 de gestión de equipajes, almacenamiento distribuido con Hazelcast, MapReduce, el TPE2 de servicios de trenes, estilos alternativos de API, bases NoSQL y procesamiento distribuido con streaming y Kafka. También reúne preguntas de finales anteriores recopiladas por alumnos, contrastadas con el material de la cátedra. Las resoluciones propias de los ejercicios de las presentaciones están en [`practica/`](../practica/README.md).
 
 ## Navegación
 
@@ -24,6 +24,7 @@ Este es el índice del conocimiento canónico compilado de Programación de Obje
 - [APIs alternativas](temas/apis-alternativas.md): tira de bytes, SOAP/WSDL, REST/HATEOAS, GraphQL con resolvers y batch loaders, y APIs de eventos.
 - [NoSQL](temas/nosql.md): CAP, consistencia eventual, LSM Trees, Redis, almacenamiento columnar con HBase y Cassandra, MongoDB, grafos y Elasticsearch.
 - [Procesamiento distribuido y streaming](temas/procesamiento-distribuido-y-streaming.md): ecosistema Hadoop (Flume, Pig, Hive), streams y ventanas, arquitecturas lambda y kappa, Storm, Spark, el log y Kafka, y el proyecto `kafka-demo`.
+- [Examen final](temas/examen-final.md): formato del final, preguntas que más se repiten con su respuesta según las láminas, errores frecuentes en respuestas de alumnos y resoluciones de los ejercicios de MapReduce "en palabras".
 
 ## Material incorporado
 
@@ -66,9 +67,17 @@ Este es el índice del conocimiento canónico compilado de Programación de Obje
 | `NS-T01` | Teoría | Introducción a las herramientas NoSQL | CAP, key-value (Redis), columnar (HBase, Cassandra), documentos (MongoDB), grafos y búsqueda, 90 páginas. |
 | `PD-T01` | Teoría | Procesamiento distribuido II | Hadoop y su ecosistema, streaming, lambda/kappa, Storm, Spark y Kafka, 82 páginas; créditos de 2022. |
 | `PD-C01` | Código de apoyo | Proyecto `kafka-demo` | Spring Kafka con productores de strings y JSON, grupos de consumidores, filtro y Kafdrop en Docker Compose. |
+| `FN-R01` | Referencias (externo) | Enlace al Notion de preguntas para el final | Archivo con el enlace, tal como llegó. |
+| `FN-X01` | Preguntas (externo) | Notion de un alumno, "Preguntas para estudiar (Final)" | Copia en Markdown de la página, con todos los desplegables abiertos y la imagen transcripta. |
+| `FN-X02` | Preguntas (externo) | Compilado "POD FINAL" | Ejercicios por unidad y tres exámenes con respuestas de alumnos, 23 páginas. |
+| `FN-X03` | Examen (externo) | Final 2025 1C, primer llamado | Enunciado de 10 preguntas, sin respuestas. |
+| `FN-X04` | Examen (externo) | Final 2023 2C | Captura de un examen resuelto por un alumno; es el que `FN-X02` titula "2023 2C 2". |
+| `FN-X05` | Examen (externo) | Final de julio de 2024 | 12 capturas y un `.txt` de un examen resuelto, con un comentario del corrector fechado el 15/7/24. |
 
 Los PDFs están disponibles como originales preservados y como texto extraído página por página. Los ZIP se preservan como originales y tienen una copia descomprimida regenerable en `material/extraido/` para permitir búsquedas sobre el código. Los listados y archivos de enlaces se mantienen como fuentes textuales oficiales; su contenido remoto no fue incorporado. El archivo `hazelcast.xml` ya es buscable como texto. El jar de Hazelcast es una biblioteca binaria: se preserva con su checksum, pero no tiene derivado. La copia descomprimida de `graphql-intro` omite el wrapper de Maven y el `.gitignore` del proyecto.
 
 El proyecto `kafka-demo` llegó como carpeta, no como ZIP: el original catalogado (`PD-C01`) es un ZIP armado localmente con esos mismos archivos, y `material/extraido/PD-C01/` tiene la copia buscable sin el wrapper de Maven. La presentación de NoSQL (`NS-T01`) se tomó del repositorio personal `POD-ITBA`; sus otras 17 presentaciones eran idénticas, byte a byte, a fuentes ya catalogadas y no se duplicaron.
 
 La consigna del TPE2 es un Markdown con la foto de portada embebida en base64; `material/extraido/HZ-E01.txt` es una copia sin esa imagen, para que las búsquedas no devuelvan ruido. Los CSV de estaciones del TPE2 se versionan porque son chicos. Los ZIP de servicios (`trainsCH.csv.zip`, `trainsBE.csv.zip`) no se versionan ni se catalogan: viven en `laboratorio/tpe2/data/`, ignorado por git, y `laboratorio/tpe2/README.md` registra su procedencia y sus checksums.
+
+Las fuentes `FN-*` son material **externo**: las juntaron alumnos y sus respuestas no son de la cátedra. Viven en `material/externo/finales/` y no tienen checksum en `material/checksums.sha256`, que sólo cubre originales oficiales. El Notion se copió a Markdown (`FN-X01`) porque la página remota puede cambiar o desaparecer. Las capturas no tienen texto, así que `material/extraido/FN-X04.txt` y `FN-X05.txt` son transcripciones manuales. Las fechas de `FN-X04` y `FN-X05` salen del propio material (el título del compilado y la fecha de la corrección), no de los nombres con que llegaron los archivos, que eran tentativos. Las 13 capturas del final de julio de 2024 llegaron como carpeta y se catalogaron como un ZIP armado localmente con esos mismos archivos, como se hizo con `kafka-demo`.

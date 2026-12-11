@@ -1,0 +1,145 @@
+FUENTE: FN-X05
+TITULO: Final de julio de 2024: examen resuelto por un alumno, con comentario del corrector
+ORIGINAL: material/externo/finales/pod-final-2024-07.zip
+NOTA: transcripción manual de las 12 capturas y del archivo de texto que trae el
+ZIP, en el orden de sus nombres (1.png a 13.png). Las capturas son de la revisión
+de un examen en el Campus. "Su respuesta" es la respuesta del alumno, no de la
+cátedra. La única intervención del corrector es el comentario de 5.png, fechado
+el 15/7/24, que es la única fecha del examen. La captura de la pregunta 6 no muestra respuesta; ver 9.txt.
+
+[1.png] Pregunta 1
+Cual es la utilidad del Batch Loader en GraphQL
+Su respuesta
+se una para la eficiencia en las querys n+1 para poder evitar los problemas al
+consultar por ejemplo todos los usuarios y todos los posts de cada usuario. al
+estar en lugares distintos y poder embeber los post dentro del usuario graphQL por
+dentro hace muchisimas consultas. usando batch loader podemos ir haciendo las
+consultas de a baches mas grandes para no tener que procesar y consultar de a 1.
+
+[2.png] Pregunta 2
+Que significa cuando se indica que una API es basada en eventos e indicar algún
+ejemplo de este tipo de API
+Su respuesta
+una API basada en eventos ocurre cuando por ejemplo se usan notificaciones que yo
+me quedo escuchando a la api y esta cuando emite una notificación nueva me la
+manda. en este caso los eventos serian las notificaciones.
+
+[3.png] Pregunta 3
+Supongamos un dataset de molinetes de estaciones de subte de una ciudad que
+modela sus datos de la siguiente forma:
+  - id: identificador autogenerado
+  - estacion: Nombre de la estación donde se encuentra el molinete.
+  - linea: Nombre de la línea de subte a la cual pertenece la estación donde se
+    encuentra el molinete
+  - fechaHora: Fecha y hora de la medición del molinete
+  - pasajeros: Cantidad de pasajeros que pasaron por el molinete en la fecha
+    indicada
+donde existen hasta 24 registros por día para cada molinete (uno por hora).
+Suponiendo que se quiere utilizar un proceso mapreduce (que puede ser una cadena
+de procesos).
+En este proceso se recibe en el mapper inicial el id de la medición como clave y
+el resto de los datos del registro como valor.
+Se pide sin codificar, indique en palabras
+Para cada job en la cadena
+  - ¿Cuáles serían el comportamiento del Mapper?
+  - ¿Cuál es la clave y el valor que emite mapper?
+  - ¿Cuál sería el comportamiento del Reducer?
+  - ¿Cuál es la clave y el valor que emite Reducer?
+  - Indicar si hay que hacer un procesamiento posterior de los resultados
+Para el caso en que se quiera resolver la siguiente consulta:
+Estación con más pasajeros de cada línea de subte para el año 2023, indicando el
+nombre de la estación, el nombre de la línea y la cantidad total de pasajeros que
+pasaron por todos los molinetes de esa estación para el año 2023. El orden es
+alfabético por nombre de la línea.
+
+[4.png] Su respuesta (pregunta 3)
+su funcion principal va a ser el filtrado con un predicade para poder sacar las q
+no sean de 2023 y luego es agrupar por estacion y linea
+mapper: juntamos como key la linea de subte y nombre de la estacion, y como valor
+la cantidad de pasajeros
+reducer: su funcion principal va a ser llevar la cuenta del total de pasajeros por
+estacion y linea de 2023. su key va a terminar y value va a terminar siendo la
+misma q en el mapper pero con el total acumulado correcto
+por ultimo en el post procesamiento ordeno en orden alfabetico por nombre de la
+linea.
+
+[5.png] Comentarios para el estudiante — 15/7/24 5:26
+Pregunta 3
+no está sacando cual es la estación más concurrida de cada linea.
+
+[6.png] Pregunta 4
+¿Por qué son preferibles los objetos inmutables en ambientes concurrentes?
+Su respuesta
+son preferibles porque al no poder editarlos es mucho mas facil evitar problemas
+de concurrencia y estar en un estado thread safe
+
+[7.png] Pregunta 5
+¿Cómo se produce un LiveLock?
+Su respuesta
+es cuando al estar en un ambiente concurrente un proceso agarra recursos y nunca
+los suelta pero sigue ejecutando esto lleva a que el proceso siga vivo y el resto
+los tenga que esperar bloqueandose y colgando el resto
+
+[8.png] Pregunta 6
+Indicar si es correcto que la variable counter tiene su lectura y escritura
+debidamente protegidas en el siguiente código (donde se ve toda la interacción de
+la clase con dicha variable).
+
+    public class Servlet {
+        private Object lockCounterLock;
+        private int counter;
+
+        public void responseRequest(Request request) {
+            ...
+            synchronized (lockCounterLock) {
+               ...
+               counter++;
+            }
+            ...
+        }
+
+        public synchronized int getCount() {
+            return counter;
+        }
+    }
+
+[9.txt] VERDADERO
+(El archivo sigue a la captura de la pregunta 6 y no trae otro contexto. Lo más
+probable es que registre la opción marcada por el alumno en esa pregunta; no
+consta si fue corregida.)
+
+[10.png] Pregunta 7
+¿Qué es lo que se indica al decir que una base de datos provee consistencia
+eventual?
+Su respuesta
+es cuando yo escribo y en un delta de tiempo definido no nulo, pasado este tiempo,
+puedo leer correctamente lo nuevo que se escribio desde otro lado. osea que no es
+instantaneo como en la consistencia de una SQL por ejemplo.
+
+[11.png] Pregunta 8
+Explique el concepto de Split Brain. ¿Puede ocurrir utilizando el framework
+Hazelcast? Si es así, ¿cómo?
+Su respuesta
+es cuando en un a caida de un o mas nodos por ejemplo, empiezo a tener 2 o mas
+clusters independientes cada uno con su master funcionando. esto puede llevar a
+problemas de concurrencia. para mitigar esto hazelcast elige al que tenga mas
+nodos y acopla al 2do cluster, mas chico, con el mas grande. luego se elige como
+master al nodo mas antiguo
+
+[12.png] Pregunta 9
+A la hora de tener trabajo distribuido indicar que son y para que se usan:
+  - particionado
+  - replicación
+Su respuesta
+particionado: son los lugares donde se dividen los datos , esto lo hace mas
+tolerante a fallas y puede llevar a poder hacer procesamiento paralelizado
+replicacion: es guardar en otro u otros nodos mas la info y sirve para poder
+verificar la consistencia de los datos entregados
+
+[13.png] Pregunta 10
+En Hazelcast, porque es necesario implementar el método reset() al escribir un
+Combiner.
+Su respuesta
+al usar muchos objetos e instancias el reset sirve para que dentro del nodo
+variables de acumulacion por ejemplo, puedan resetear su valor para calcular
+correctamente sus valores dentro del bache.

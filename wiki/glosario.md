@@ -32,6 +32,7 @@ Definiciones breves de cada unidad. Los enlaces llevan al apunte temático donde
 - **Deadline:** límite hasta el cual un cliente está dispuesto a esperar una respuesta RPC. [GR-T02, p. 15]
 - **IDL:** lenguaje de definición de interfaces; describe contratos remotos con independencia de la implementación. Protocol Buffers cumple este rol en gRPC. [GR-T01, p. 14] [GR-T01, p. 33]
 - **Interceptor:** componente que envuelve llamadas gRPC para agregar funciones transversales como métricas, logs, autenticación, autorización o manejo de errores. [GR-T03, p. 33] [GR-T03, p. 34]
+- **Marshalizar:** codificar un objeto junto con su definición, o con cómo encontrarla; serializar sólo convierte su estado en bytes. El inverso es *unmarshalling*. En algunos lenguajes se usan como sinónimos. [GR-T01, p. 35]
 - **Middleware:** capa que abstrae de la aplicación los detalles necesarios para comunicarse por la red. [GR-T01, p. 23]
 - **Protocol Buffers:** IDL y formato binario tipado de serialización usado por gRPC. [GR-T01, p. 32] [GR-T01, p. 33] [GR-T01, p. 34]
 - **RPC:** modelo que traduce una invocación a un método y sus parámetros a mensajes de red para ejecutar una operación remota. [GR-T01, p. 25] [GR-T01, p. 26]
