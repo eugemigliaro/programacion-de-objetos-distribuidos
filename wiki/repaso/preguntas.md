@@ -153,6 +153,10 @@ Preguntas tomadas en finales, en el formato del examen. El desarrollo y las fuen
 106. ¿Por qué no sirve un combiner que cuente cuando la consulta pide "cantidad de especies distintas por barrio"?
 107. ¿Qué significa que una API sea basada en eventos? Dá dos ejemplos.
 108. ¿Cómo afecta el factor de replicación a la latencia y a la consistencia de una escritura?
+109. ¿Por qué la caída del coordinador de un cluster Hazelcast no produce, por sí sola, un split brain?
+110. En Cassandra, ¿qué decide el factor de replicación y qué decide el nivel de consistencia?
+111. ¿Qué función cumple el combiner en MapReduce y en qué nodo se ejecuta?
+112. Dos threads ejecutan `f1.bow(f2)` y `f2.bow(f1)` sobre una clase `Friend` cuyos `bow` y `bowBack` son `synchronized`. ¿Qué pasa y cómo se corrige?
 
 ## Respuestas breves
 
@@ -264,3 +268,7 @@ Preguntas tomadas en finales, en el formato del examen. El desarrollo y las fuen
 106. Porque contar distintos no es sumable: dos chunks pueden tener la misma especie y se contaría dos veces. El combiner tiene que enviar conjuntos, y el reducer los une (inferencia a partir de que la salida del combiner es la entrada del reducer). [HZ-T03, p. 9]
 107. Que la comunicación se inicia cuando ocurre el evento y no con un pedido del cliente. Ejemplos: webhooks, WebSockets, Server-Sent Events, pub/sub con Kafka o RabbitMQ. [API-T02, p. 29] [API-T02, p. 30] [API-T02, p. 33]
 108. Cuantas más réplicas deban confirmar antes de responder, más latencia y más consistencia; confirmar antes es más rápido, pero arriesga perder datos ya confirmados. [HZ-T01, p. 9] [HZ-T01, p. 43] [NS-T01, p. 9]
+109. Porque el siguiente nodo más antiguo toma el lugar del coordinador y el cluster sigue siendo uno; el split brain lo causa un problema de comunicación que lo parte en dos partes autónomas. [HZ-T01, p. 34] [HZ-T01, p. 49]
+110. El factor de replicación fija cuántas copias del dato se guardan, en nodos consecutivos del anillo; el nivel de consistencia, cuántas de esas réplicas deben confirmar cada operación. [NS-T01, p. 53] [NS-T01, p. 54]
+111. Funciona como un reducer en el mismo nodo del mapper: acumula los valores de cada clave antes de enviarlos por la red, para no congestionarla. [HZ-T03, p. 8] [HZ-T03, p. 9]
+112. Deadlock: cada thread tiene el monitor de su objeto y espera el del otro para `bowBack`. Se corrige adquiriendo los dos monitores siempre en el mismo orden o con un único lock compartido, que serializa todas las reverencias (inferencia a partir de la espera circular). [PC-T02, p. 26]

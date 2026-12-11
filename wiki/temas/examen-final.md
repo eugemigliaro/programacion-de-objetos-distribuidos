@@ -11,12 +11,22 @@ Esta página reúne las preguntas de final que circulan entre alumnos y las cont
 | `FN-X03` | Final 2025 1C, primer llamado | Enunciado de 10 preguntas, sin respuestas. [FN-X03] |
 | `FN-X04` | Final 2023 2C | Examen de 10 preguntas resuelto por un alumno, capturado del Campus. Es el mismo examen que `FN-X02` titula "2023 2C 2", de donde sale la fecha. [FN-X04] [FN-X02, p. 19] |
 | `FN-X05` | Final de julio de 2024 | Examen de 10 preguntas resuelto por un alumno, con un comentario del corrector fechado el 15/7/24, la única fecha que trae. [FN-X05] |
+| `FN-X06` | Finales resueltos por Nash, ex alumno de la materia | Cuatro exámenes completos de 10 preguntas, cada una con su respuesta, rotulados "Final 1Jul2025", "Final 1Dic2024", "Final 2Dic2023" y "Final 1Dic2023". Las cuatro capturas de código que trae se transcribieron en `material/extraido/FN-X06.txt`. [FN-X06] |
 
 Sobre cómo se fecharon `FN-X04` y `FN-X05`, ver [Dudas y conflictos](../dudas-y-conflictos.md).
 
+`FN-X06` no trae exámenes nuevos: los cuatro coinciden, pregunta por pregunta, con exámenes que ya estaban. Lo que aporta son respuestas para todos y el enunciado completo de "2023 2C 1", del que `FN-X02` sólo transcribe seis preguntas. [FN-X06] [FN-X02, p. 16] [FN-X02, p. 19]
+
+| `FN-X06` | Mismo examen que | Coincidencia |
+|---|---|---|
+| "Final 1Jul2025" | `FN-X03` (2025 1C, primer llamado) | Las mismas 10 preguntas, en otro orden. |
+| "Final 1Dic2024" | `FN-X05` (julio de 2024) | Las mismas 10 preguntas, en el mismo orden. La fecha no coincide: ver [Dudas y conflictos](../dudas-y-conflictos.md). |
+| "Final 2Dic2023" | `FN-X04` y "2023 2C 2" de `FN-X02` | Las mismas 10 preguntas, en el mismo orden; el molinete pide el año 2021. |
+| "Final 1Dic2023" | "2023 2C 1" de `FN-X02` | Las seis preguntas que transcribe `FN-X02` están en `FN-X06`, que agrega árboles, split brain, función del combiner y REST. |
+
 ## Formato del examen
 
-Los exámenes completos tienen **10 preguntas** y mezclan cuatro tipos: [FN-X03] [FN-X04] [FN-X05]
+Los exámenes completos tienen **10 preguntas** y mezclan cuatro tipos: [FN-X03] [FN-X04] [FN-X05] [FN-X06]
 
 1. **Teoría corta:** definir o explicar un concepto (split brain, consistencia eventual, elasticidad, batch loader, características de REST).
 2. **Análisis de código concurrente:** decidir si una clase es apta para un ambiente concurrente, justificar y proponer una solución. A veces viene como verdadero o falso.
@@ -29,7 +39,31 @@ El único comentario de corrección disponible es sobre MapReduce: una respuesta
 
 ## Qué se repite
 
-Cuántas fuentes distintas traen cada pregunta (`FN-X02` "2023 2C 2" y `FN-X04` cuentan como una):
+### Por examen
+
+Con `FN-X06` se conocen completos cuatro exámenes: "2023 2C 1" (A), "2023 2C 2" (B), julio de 2024 (C) y 2025 1C (D). Qué preguntas trae cada uno: [FN-X06] [FN-X03] [FN-X04] [FN-X05]
+
+| Pregunta | A | B | C | D | Exámenes |
+|---|---|---|---|---|---|
+| Split brain en Hazelcast | ✓ | ✓ | ✓ | ✓ | 4 |
+| Batch loader en GraphQL | ✓ | | ✓ | ✓ | 3 |
+| Consistencia eventual | ✓ | | ✓ | ✓ | 3 |
+| Tres características de REST | ✓ | ✓ | | ✓ | 3 |
+| Bases columnares | ✓ | | | ✓ | 2 |
+| Elasticidad | | ✓ | | ✓ | 2 |
+| Livelock | | | ✓ | ✓ | 2 |
+| `Servlet` con `counter` (en B, como verdadero o falso) | | ✓ | ✓ | | 2 |
+| MapReduce de árboles (top 10 barrios por especies distintas) | ✓ | | | ✓ | 2 |
+| MapReduce de películas (A: reviewer ochentoso; D: director por década) | ✓ | | | ✓ | 2 |
+| MapReduce de molinetes (B: 2021; C: 2023) | | ✓ | ✓ | | 2 |
+| Combiner (A: función; C: `reset`) | ✓ | | ✓ | | 2 |
+| Una sola vez | `Friend`, stub | `States`, dueño de partición, Cassandra, factor de replicación, vuelos desde EZE | API de eventos, inmutables, particionado y replicación | `ExecutorService` | |
+
+Cada examen comparte al menos cinco preguntas con alguno de los otros (contando como iguales las de MapReduce sobre el mismo dataset). Split brain está en los cuatro.
+
+### Por fuente
+
+Cuántas fuentes distintas traen cada pregunta (`FN-X02` "2023 2C 2" y `FN-X04` cuentan como una; `FN-X06` no se cuenta, porque repite exámenes que ya están):
 
 | Pregunta | Fuentes | Tema |
 |---|---|---|
@@ -47,6 +81,19 @@ Cuántas fuentes distintas traen cada pregunta (`FN-X02` "2023 2C 2" y `FN-X04` 
 | Objetos inmutables, combiner y `reset`, particionado y replicación, API basada en eventos, Cassandra | 2 cada una | |
 
 Las fuentes: split brain [FN-X01] [FN-X02, p. 10] [FN-X03] [FN-X04] [FN-X05]; consistencia eventual [FN-X01] [FN-X02, p. 9] [FN-X03] [FN-X05]; batch loader [FN-X01] [FN-X02, p. 19] [FN-X03] [FN-X05]; REST [FN-X01] [FN-X03] [FN-X04]; columnares [FN-X01] [FN-X02, p. 16] [FN-X03]; dueño de partición [FN-X01] [FN-X02, p. 10] [FN-X04]; elasticidad [FN-X02, p. 9] [FN-X03] [FN-X04]; livelock [FN-X02, p. 22] [FN-X03] [FN-X05]; `Servlet` [FN-X02, p. 5] [FN-X04] [FN-X05]; molinetes [FN-X04] [FN-X05]; stub [FN-X01] [FN-X02, p. 8] [FN-X02, p. 19].
+
+## Las respuestas de `FN-X06`
+
+Las respuestas de Nash son, en general, las más cuidadas de las fuentes de alumnos: cortas, en el vocabulario de las láminas y sin errores graves en la mayoría. Varias se repiten casi textuales de un examen a otro. [FN-X06] Coinciden con las láminas, por ejemplo, las de consistencia eventual [HZ-T01, p. 11], livelock [PC-T02, p. 27] [PC-T02, p. 28], `Servlet` con dos monitores [PC-T02, p. 18], `States` con copia defensiva [PC-T03, p. 7], combiner y `reset` [HZ-T03, p. 9] [HZ-T03, p. 12], escritura en Cassandra [NS-T01, p. 53] [NS-T01, p. 54] y stub [GR-T01, p. 28]. Lo que conviene corregir o completar:
+
+- **Split brain** (la misma respuesta en los cuatro exámenes). Dice que en Hazelcast puede pasar "cuando se cae el nodo maestro" y no explica cómo lo resuelve. [FN-X06] La causa es un problema de comunicación que parte el cluster [HZ-T01, p. 49]; si cae el coordinador, el siguiente más antiguo toma su lugar y el cluster sigue siendo uno. [HZ-T01, p. 34] La pregunta "¿cómo?" pide los pasos de recuperación de la lámina, que la respuesta omite. [HZ-T01, p. 50]
+- **Dueño de una partición.** Atribuye la elección del dueño al *consistent hashing*. [FN-X06] El hash sólo decide la partición de cada clave; el dueño de cada partición lo asigna el coordinador en la tabla de particiones. [HZ-T01, p. 33] [HZ-T01, p. 36] El resto de la respuesta es correcto.
+- **Factor de replicación.** Dice que aumentar el factor sube la consistencia y la latencia "ya que más nodos deben confirmar la operación". [FN-X06] Mezcla dos parámetros: el factor de replicación fija cuántas copias se guardan, en nodos consecutivos del anillo [NS-T01, p. 53]; cuántas deben confirmar lo fija el nivel de consistencia de cada operación. [NS-T01, p. 54] Con un factor mayor y nivel `ONE`, la escritura sigue esperando una sola confirmación (inferencia).
+- **`synchronized (lockCounterLock)` como verdadero o falso.** Concluye bien que es falso, pero lo justifica con los dos monitores que protegen a `counter`, no con lo que pregunta la consigna. [FN-X06] Lo que hay que decir es que el bloque adquiere el monitor del objeto referenciado y no impide reasignar el campo. [PC-T02, p. 16]
+- **`Friend`.** Detecta el deadlock, pero la solución quedó marcada "[FALTA LA SOLUCIÓN]". [FN-X06] Ver la [resolución de abajo](#análisis-de-código).
+- **Vuelos desde EZE.** Filtra por origen EZE, pero no por tipo Despegue. [FN-X06] Si el dataset registra también el aterrizaje del mismo vuelo con ese origen, se cuenta dos veces (inferencia).
+- **Director por década.** Emite "el director" de cada película, pero el campo es una lista: hay que emitir un par por director. [FN-X06]
+- **Objetos inmutables y `ExecutorService`.** Correctas, pero cortas: conviene agregar la receta de inmutabilidad [PC-T03, p. 5] y la separación entre qué se ejecuta y cómo. [PC-T01, p. 35]
 
 ## Concurrencia
 
@@ -120,16 +167,16 @@ Las resoluciones de abajo son **propias** (inferencia aplicando el modelo de [HZ
 
 | Consulta | Job 1: mapper → reducer | Después |
 |---|---|---|
-| Top 10 barrios con más especies distintas de árboles [FN-X03] | Emite `(barrio, especie)`; el reducer junta las especies en un conjunto y emite `(barrio, tamaño)`. | Ordenar descendente y tomar 10. Coincide con `FN-X02`. [FN-X02, p. 11] |
+| Top 10 barrios con más especies distintas de árboles [FN-X03] [FN-X06] | Emite `(barrio, especie)`; el reducer junta las especies en un conjunto y emite `(barrio, tamaño)`. | Ordenar descendente y tomar 10. Coincide con `FN-X02` y `FN-X06`. [FN-X02, p. 11] [FN-X06] |
 | Departamentos que aparecen en al menos *n* provincias, descendente [FN-X02, p. 11] | Emite `(departamento, provincia)`; el reducer cuenta provincias **distintas** con un conjunto. | Filtrar ≥ *n* y ordenar. Sumar 1 por valor sólo sirve si un departamento no se repite dentro de una provincia. [FN-X02, p. 12] |
-| Top 10 destinos de despegues desde EZE [FN-X04] | Filtra tipo Despegue y origen EZE; emite `(destino, 1)`; el reducer suma. | Ordenar descendente y tomar 10. La respuesta del alumno es correcta. [FN-X04] |
-| Estación con más pasajeros de cada línea en un año, por línea [FN-X04] [FN-X05] | Filtra el año; emite `((línea, estación), pasajeros)`; el reducer suma. | Job 2 (o post-proceso): reagrupar por línea y quedarse con la estación de mayor total; ordenar por línea. Es exactamente lo que faltaba en `FN-X05`. [FN-X05] |
+| Top 10 destinos de despegues desde EZE [FN-X04] | Filtra tipo Despegue y origen EZE; emite `(destino, 1)`; el reducer suma. | Ordenar descendente y tomar 10. La respuesta de `FN-X04` es correcta; la de `FN-X06` no filtra el tipo. [FN-X04] [FN-X06] |
+| Estación con más pasajeros de cada línea en un año, por línea [FN-X04] [FN-X05] | Filtra el año; emite `((línea, estación), pasajeros)`; el reducer suma. | Job 2 (o post-proceso): reagrupar por línea y quedarse con la estación de mayor total; ordenar por línea. Es exactamente lo que faltaba en `FN-X05`. [FN-X05] `FN-X06` lo resuelve en un solo job: emite `(línea, (estación, pasajeros))` y el reducer suma por estación en un mapa y devuelve la de mayor total, que también es válido. [FN-X06] |
 | Ranking de tweets por likes [FN-X02, p. 14] | Emite `(idTweetOriginal, likes)`; el reducer toma el **máximo**, porque los likes no bajan y cada retweet trae una foto del momento. | Ordenar descendente. Sumar sería incorrecto. |
 | Top 10 usuarios que llegaron a más gente con sus tweets [FN-X02, p. 14] | Emite `(autorOriginal, seguidoresDelQueRetuiteó)`; el reducer suma. | Ordenar y tomar 10. La consigna aclara que no importan repetidos ni los seguidores del autor. |
 | Venta diaria promedio por ciudad y año (365 días) [FN-X02, p. 15] | Emite `((ciudad, año), monto)`; el reducer suma y divide por 365. | Ordenar si se pide. Un combiner puede sumar, pero la división va sólo en el reducer. |
 | Año de mayor venta de cada ciudad [FN-X02, p. 15] | Emite `((ciudad, año), monto)`; el reducer suma. | Job 2: emite `(ciudad, (año, total))` y el reducer se queda con el máximo. `FN-X02` lo hace en un solo reducer con un mapa por año, que también es válido. |
-| Director más taquillero por década [FN-X03] | Por cada director de la película emite `((década, director), taquilla)`; el reducer suma. | Job 2: `(década, (director, total))` y máximo por década. Aclarar qué se hace con películas de varios directores. La clave es el `id`, así que los títulos repetidos no molestan. |
-| Reviewer "ochentoso" más popular [FN-X02, p. 19] | Filtra películas estrenadas entre 1980 y 1989; por cada review emite `(username, likes)`; el reducer suma. | Quedarse con el máximo. |
+| Director más taquillero por década [FN-X03] [FN-X06] | Por cada director de la película emite `((década, director), taquilla)`; el reducer suma. | Job 2: `(década, (director, total))` y máximo por década. Aclarar qué se hace con películas de varios directores. La clave es el `id`, así que los títulos repetidos no molestan. `FN-X06` lo hace en un job con un mapa por director en el reducer de cada década. [FN-X06] |
+| Reviewer "ochentoso" más popular [FN-X02, p. 19] [FN-X06] | Filtra películas estrenadas entre 1980 y 1989; por cada review emite `(username, likes)`; el reducer suma. | Quedarse con el máximo. Coincide con `FN-X06`. [FN-X06] |
 
 ## APIs
 
