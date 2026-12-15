@@ -180,7 +180,7 @@ private static class WordCountCombiner extends Combiner<Long, Long> {
 
 > **Pregunta de final: ¿para qué sirve el combiner y por qué hace falta `reset`?** [FN-X02, p. 10] [FN-X05]
 >
-> Sirve para reducir el tráfico de red agregando en el nodo del mapper. `reset` hace falta porque **la misma instancia** procesa varios chunks de su clave: si no vuelve el acumulador a cero, el segundo chunk arrastra la suma del primero, y como el reducer **suma los parciales**, cuenta valores dos veces *(inferencia a partir del ciclo de vida)*. Ejemplo: chunks de 1000 unos; sin `reset` se envían 1000 y 2000, el reducer da 3000 en lugar de 2000.
+> Sirve para reducir el tráfico de red agregando en el nodo del mapper. `reset` hace falta porque **la misma instancia** procesa varios chunks de su clave: si no vuelve el acumulador a cero, el segundo chunk arrastra la suma del primero, y como el reducer **suma los parciales**, cuenta valores dos veces *(inferencia a partir del ciclo de vida)*. Ejemplo: chunks de 1000 unos; sin `reset` se envían 1000 y 2000, el reducer da 3000 en lugar de 2000. Una respuesta de Campus de 2019 lo justifica con la reutilización "para diferentes claves"; no coincide con la lámina actual. Ver [Dudas y conflictos](../dudas-y-conflictos.md). [FN-X07, p. 12]
 
 **¿Cuándo se puede usar combiner?** Cuando la operación del reducer se puede aplicar por partes y combinar después: suma, conteo, máximo, mínimo. [HZ-T03, p. 8] **No** se puede, tal cual, para:
 
@@ -231,9 +231,9 @@ La consigna del final pide, **para cada job de la cadena**: [FN-X03]
 3. **Diseñá el mapper:** qué filtra, qué clave emite (la del `GROUP BY`; si agrupa por dos cosas, una **clave compuesta**) y qué valor (lo mínimo que necesita el reducer). Si un registro aporta a varios grupos (una película con varios directores), emite **varios pares**.
 4. **Diseñá el reducer:** qué agrega (suma, cuenta, máximo, conjunto de distintos) y qué emite.
 5. **¿La respuesta es "el máximo por grupo" o hay que reagrupar?** Entonces hace falta un **segundo job** (o un post-proceso) cuya clave sea el grupo de afuera.
-6. **Post-proceso:** ordenar, filtrar por umbral (`HAVING` sobre el total, si no lo hizo el reducer), top *n*. En Hazelcast, un collator.
+6. **Post-proceso:** ordenar, filtrar por umbral (`HAVING` sobre el total, si no lo hizo el reducer), top *n*. En Hazelcast, un collator; si la consigna habla de MapReduce genérico, escribí "procesamiento posterior", porque el collator es de Hazelcast. [FN-X07, p. 24]
 
-Y cerrá **verificando que la salida responda toda la consulta**. El único comentario de corrección que conocemos es justamente sobre eso: una respuesta que sumaba pasajeros por estación y línea pero **no elegía la estación con más pasajeros de cada línea** recibió "no está sacando cuál es la estación más concurrida de cada línea". [FN-X05]
+Y cerrá **verificando que la salida responda toda la consulta**. Un comentario de corrección de julio de 2024 es justamente sobre eso: una respuesta que sumaba pasajeros por estación y línea pero **no elegía la estación con más pasajeros de cada línea** recibió "no está sacando cuál es la estación más concurrida de cada línea". [FN-X05]
 
 ### Trampas frecuentes
 

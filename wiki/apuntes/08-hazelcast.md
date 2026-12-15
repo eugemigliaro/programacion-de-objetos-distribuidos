@@ -51,7 +51,7 @@ Para coordinar y asignar trabajo y particiones se elige como **coordinador al no
 >
 > Respuesta completa: el nodo más antiguo es el **coordinador**; él arma la tabla de particiones repartiendo las 271 particiones (primarias y backups) entre los miembros, y la distribuye. Cada clave cae en la partición `hash(clave) % 271`, y su dueño es el que la tabla asigna a esa partición. [HZ-T01, p. 33] [HZ-T01, p. 34] [HZ-T01, p. 36]
 >
-> Errores típicos: responder "el nodo más antiguo": el más antiguo **no es el dueño** de todo, es quien **asigna** los dueños. [FN-X01] O atribuir la elección al *consistent hashing*: el hash sólo decide **a qué partición** va cada clave; **quién es dueño** de cada partición lo decide el coordinador en la tabla. [FN-X06] [HZ-T01, p. 33] [HZ-T01, p. 36]
+> Errores típicos: responder "el nodo más antiguo": el más antiguo **no es el dueño** de todo, es quien **asigna** los dueños. [FN-X01] O atribuir la elección al *consistent hashing*: el hash sólo decide **a qué partición** va cada clave; **quién es dueño** de cada partición lo decide el coordinador en la tabla. [FN-X06] [HZ-T01, p. 33] [HZ-T01, p. 36] En diciembre de 2018 esa respuesta valió 0: "Responde como se elige el dueño del dato, no de la partición". [FN-X07, p. 27] [FN-X07, p. 28]
 
 ## 3. Particiones y réplicas
 
@@ -176,7 +176,7 @@ Para tests, `TestHazelcastFactory` crea un member y un cliente en el mismo proce
 
 ## 5. Split brain
 
-**La pregunta más repetida de todos los finales:** está en los cuatro exámenes completos que se conocen. [FN-X01] [FN-X02, p. 10] [FN-X03] [FN-X04] [FN-X05] [FN-X06]
+**La pregunta más repetida de todos los finales:** está en siete de los ocho exámenes completos que se conocen, incluidos los cuatro de 2023 en adelante. [FN-X01] [FN-X02, p. 10] [FN-X03] [FN-X04] [FN-X05] [FN-X06] [FN-X07, p. 3] [FN-X07, p. 10] [FN-X07, p. 27]
 
 ### Qué es
 

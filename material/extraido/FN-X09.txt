@@ -1,0 +1,1011 @@
+FUENTE: FN-X09
+TITULO: Compilado Preguntas Final 2017-2021 resuelto por alumnos (Pat)
+ORIGINAL: material/externo/finales/pod-finales-2017-2021-pat.pdf
+PAGINAS: 38
+NOTA: muchas consignas son capturas sin texto; las que no están en FN-X07 se
+transcribieron en FN-X09-capturas.txt.
+
+===== PAGINA 1 =====
+
+Julio 2018                 2
+
+Julio 2019                 9
+
+Febrero 2019               13
+
+Diciembre 2017             19
+
+2019-07-04                 23
+
+2018-07-04                 25
+
+Diciembre 2017             28
+
+Febrero 2021               29
+
+Preguntas de Final - POD   31
+
+25-09-2017                 34
+
+2021-12-15                 40
+
+
+
+
+                           1
+
+===== PAGINA 2 =====
+
+Julio 2018
+Dadas las siguientes clases:
+
+
+
+
+usuarios.stream()
+        .map(Usuario::getVivienda).filter((vivienda) -> Objects.nonNull(vivienda)
+vivienda.getPais().equals("Argentina") && vivienda.getCiudad().equals("Cordoba"))
+       .collect(Collectors.toMap(v -> v.getBarrio().orElse("Desconocido"), v -> 1
+Integer::sum));
+
+
+private Map<String, Long> function(final List<Usuario> usuarios) {
+      return usuarios.stream()
+            .map (Usuario::getVivienda)
+            .filter (Objects::nonNull)
+            .filter (vivienda -> vivienda.getPais().equals("Argentina"))
+            .filter (vivienda -> vivienda.getCiudad().equals("Cordoba"))
+            .collect(Collectors.groupingBy(v ->v.getBarrio().
+orElse("Desconocido") ,Collectors.counting()));
+}
+
+
+
+
+                                                                               2
+
+===== PAGINA 3 =====
+
+Analizar el siguiente código e indicar cuál es el resultado del mismo
+
+
+
+
+La variable utilizada dentro del lambda debe ser declarada como final o effectively final. No se
+puede modificar dentro, en este caso habría que hacer un array final y modificar el valor de
+array[0].
+
+Indicar si es correcto que en el siguiente código
+
+
+
+
+Ningún otro método que acceda al método responseRequest van a poder aumentar el contador.
+
+
+                                                                                          3
+
+===== PAGINA 4 =====
+
+Explicar cuál es la función del Combiner en el paradigma de programación distribuido
+MapRedudce
+
+
+
+
+Es una operación intermedia que se realiza entre el map y el reduce que sirve para optimizar la
+cantidad de datos que se envían a través de la red
+
+Indicar qué significa que un sistema de store cumpla con el modelo de consistencia
+eventual
+
+
+
+
+Indica que luego de realizarse una escritura, y de no mediar nuevas escrituras, pasado cierto
+tiempo todas las lecturas reflejarán el valor escrito
+
+
+Explique el concepto de Split Brain
+
+
+
+
+Dado un cluster se da un split brain cuando por problemas de comunicación el
+mismo se subdivide entre 2 partes autónomas
+Esto puede causar graves fallas, porque:
+●      Ambos clusters siguen funcionando
+●      Pueden recibir actualizaciones que conflictúan (por ejemplo ambos reciben 2 valores para
+la misma key)
+●      Si los "clusters" se vuelven a reconectar, cómo se realiza el merge de los datos
+
+Para resolver un split brain en Hazelcast se realizan los siguientes pasos:
+1.     Elige un líder entre los dos líderes de los cluster (elige al más viejo).
+
+
+                                                                                         4
+
+===== PAGINA 5 =====
+
+2.       Se decide cuál de los dos clusters es el que debe mergearse (el más chico o por una
+función).
+3.       Por cada miembro del cluster a mergear:
+a.       Pausar su operación (no acepta escrituras ni lecturas).
+b.       Cierra la conexión al cluster que pertenece.
+c.       Se une a otro cluster.
+d.       Envía un request para “mergear” los valores de los mapas de los cuales es dueño, según
+la política indicada. Para otras colecciones (listas, colas, etc) no mergea, elige una de las dos y
+se queda con esa
+e.       Reinicia su operación.
+
+Una empresa que distribuye sus productos en distintas ciudades del mundo cuenta con
+datos correspondientes a las ventas que se registraron durante cierto periodo en las
+mismas.
+
+
+
+
+Entrada
+"Fecha-Ciudad" - Double
+
+●       Mapper
+○       Procesamiento: tomo el año y la ciudad y emito el valor de la venta
+○       Salida: (Año-Ciudad) - ValorVenta
+●       Reducer
+○       Procesamiento: sumo las ventas → ventas totales
+○       Salida:( Año-Ciudad) - PromedioDeVentas. El promedio de ventas lo calculo en el
+finalizeReduce
+
+
+
+
+                                                                                            5
+
+===== PAGINA 6 =====
+
+Dentro de un sistema que se reciben las notificaciones de los re-tweets
+
+
+
+
+Entrada
+Id - TweetInfo
+Hashtag - IdOriginal
+IdOriginal - Hashtag
+●        Mapper
+○        Procesamiento: tomo cada uno de los hashtag y id originales. Por cada hashtag emito el
+id original
+○        Salida: Hashtag - Id original
+●        Reducer
+○        Procesamiento: creo un mapa Pair<Hashtag,Set<Long>> dónde long es el id. Agrego los
+ids a mi set. Como es un set, me aseguro que no voy a estar agregando más de una vez el
+mismo id.
+○        Salida:( Hashtag) - Número de veces mencionado . Para el número de veces
+mencionado pido el size del set.
+
+
+                                                                                         6
+
+===== PAGINA 7 =====
+
+EXPLICAR EL PROCESO Y LAS COMPONENTES QUE SE INVOLUCRAN DESDE EL
+MOMENTO QUE EL RMID RECIBE UN MENSAJE PARA UN SERVICIO QUE FUE
+REGISTRADO PERO NO ESTÁ ACTIVO.
+
+
+
+
+Pedido de un cliente:
+1.      El cliente Activator realiza el lookup del servicio y recibe la referencia al objeto remoto
+2.      Al invocar un Activator método del servicio el RMID delega en el Activator que busca al
+Activation Group. Al no estar se provoca la misma excepción que con Unicast
+3.      El Activator Activator captura el error. Inicializa el Activation Group dentro de una nueva
+JVM.
+4.      Con el Activation Activator Group activo el Activator envía ActivationID y Activation Desc
+del servant y el Group lo inicializa
+5.      El servant creado Activator ejecuta el método invocado y retorna
+
+Otra respuesta
+
+El RMID recibe el servicio que se requiere, se lo pasa al Activator asociado. Éste busca al
+Activation Group y lo pone a ejecutar dentro de una JVM para controlar el ciclo de vida de sus
+Servants. El Activation Group recibe el pedido del servant y lo crea dentro de su JVM. Lo activa o
+desactiva de acuerdo a las necesidades del sistema.
+
+
+
+
+                                                                                            7
+
+===== PAGINA 8 =====
+
+De las siguientes características cuáles son necesarias para que una interfaz pueda ser
+utilizada como una interfaz de servicio remoto
+
+
+
+
+Interfaz de servicio remoto
+
+
+
+
+                                                                                 8
+
+===== PAGINA 9 =====
+
+Dado un servicio RMI utilizando UnicastRemoteObject y el RMIRegistry, para registrar
+visitas y ordenar dicho conteo
+
+
+
+
+Indicar cuál es la garantía de la semántica At least once
+
+
+
+
+El cliente envía el mensaje y espera que el servidor envíe una respuesta que indique que el
+mensaje se ejecutó. Si pasa un tiempo sin recibir dicha respuesta el cliente reintenta el mensaje.
+De esta manera se garantiza que se ejecute pero puede pasar que se ejecute más de una vez.
+
+
+
+
+                                                                                           9
+
+===== PAGINA 10 =====
+
+Cómo es el pasaje de parámetros en RMI para los siguientes tipos de parámetros
+
+
+
+
+Objetos no remotos: se pasan por valor por lo que deben implementar Serializable. El
+middleware se encarga de serializar el objeto en el origen y deserializarlo en el destino. Genera
+una copia del objeto en la JVM.
+Objetos remotos: se pasan por referencia, por lo cual deben ser exportados e implementar
+Remote.
+
+
+
+
+                                                                                         10
+
+===== PAGINA 11 =====
+
+Julio 2019
+1.¿Cuáles son los 3 componentes del teorema CAP y que indica el teorema de la relación
+entre ellos para sistemas distribuidos?
+Componentes:
+-       Consistencia: Todas las réplicas de un dato tiene el mismo (y último) valor escrito al
+momento de cualquier lectura.
+-       Disponibilidad: Todos los nodos del cluster están disponibles para atender requests.
+-       Particionamiento:El sistema permite que la información esté particionada entre nodos de
+un cluster y tenga replicación de manera que pueda soportar fallas en la red.
+El teorema indica que no se pueden tener las 3 cosas juntas. Como las herramientas distribuidas
+requieren partición, generalmente se debe elegir entre disponibilidad y consistencia.
+
+
+2.Explicar la estrategia de Cassandra para realizar la escritura y replicación de un dato.
+El nodo que recibe el pedido de escritura (y puede ser cualquiera) se convierte en coordinador
+de las escrituras.
+Calcula mediante la fórmula de replicación quien es el owner del dato y a quien se le debe
+asignar las réplicas. Envía los mensajes de escritura y cuando recibe la cantidad ACKs
+requeridos por el factor de escritura retorna el mensaje de escritura terminado.
+
+3.Explicar el concepto de Split Brain. ¿Puede ocurrir utilizando el framework Hazelcast?
+¿Si es así, cómo?
+El split brain ocurre cuando, por problemas de comunicación de red, el cluster se divide en dos
+partes autónomas. Cada parte funciona de manera independiente a la otra sin inconvenientes
+recibiendo escrituras y lecturas.
+El problema reside en que cuando se repara la conexión entre las partes, se crearan conflictos
+para mergearlas. Hazelcast tiene configuración para resolver cómo solucionar estos conflictos.
+
+
+¿En Hazelcast, por qué es necesario implementar el método reset al escribir un
+Combiner?
+A los combiners se los utiliza para precombinar resultados de la etapa de map. Un combiner
+recibe de a uno varios pares clave-valor con la misma clave y al final emite uno. Para esto debe
+guardar estado( por ejemplo, un acumulador para ir sumando cantidades). El método reset sirve
+para volver al combiner a su estado inicial y poder reutilizarlo para combinar otro "chunk" de
+pares clave-valor.
+Como los nodos mapper reutilizan la instancia de combiners para diferentes claves, es necesario
+utilizar el método reset para limpiar el estado de la clave anterior al comenzar a utilizarlo para
+una nueva clave.
+
+
+
+
+                                                                                          11
+
+===== PAGINA 12 =====
+
+Dentro de un sistema se reciben las notificaciones de los re-tweets realizados para una
+campaña
+
+
+
+
+Ejercicio de twitter. Query top 10 de los usuarios que llegaron a más gente con sus tweets,
+a partir de los re-tweets del mismo.
+-       Mapper emite (screen name del autor, cantidad de seguidores del retweet) (+ 1 por el que
+retwitteó, discutible).
+-       Reducer suma la cantidad de seguidores. Emite el total de seguidores para cada autor
+-       Se requiere procesamiento posterior para ordenar y obtener el top 10.
+
+Entrada: IdRetweet, Tweet
+●      Mapper
+○      Procesamiento: tomo el screen name del usuario y por cada retweet emitir la cantidad de
+seguidores del retwitteador.
+○      Salida: Screen Name - Cantidad de seguidores
+●      Reducer
+○      Procesamiento: Sumo las cantidades de seguidores por cada screen Name.
+○      Salida:(Screen Name) - Suma de seguidores.
+●      Collator
+○      Order by Suma de seguidores desc. Retorno los primeros 10.
+
+
+
+
+                                                                                        12
+
+===== PAGINA 13 =====
+
+Para el siguiente código indique si el mismo es apto para utilizar en un ambiente
+concurrente. Justifique en ambos casos y en caso de no serlo proponga una solución
+(Stack)
+
+
+
+
+Cómo funciona el algoritmo de leasing de Remote Garbage Collection
+
+El algoritmo de leasing utiliza un contador en el servidor para saber la cantidad de instancias
+remotas, pero estos contadores están atados a un timer. Una vez que se vence se considera el
+préstamo vencido y la instancia liberada. Para que no se libere es responsabilidad del cliente
+renovar el contador antes de que se venza.
+Cada referencia que se envía a los clientes se inicializa con un tiempo de lease. El cliente es
+responsable de renovar ese lease, de lo contrario, cuando se vence el tiempo el servidor lo
+considera liberado.
+
+¿Por qué es necesario setear un security manager para poder activar el dynamic class
+loading?
+Porque correr clases cuya definición está en otro servidor es peligroso (nada me garantiza que
+me cambien la clase), por lo que debe hacerse con conciencia y solo en casos donde es
+necesario. Por eso Java no lo permite por defecto y hay que usar un security manager especial
+que lo habilite.
+
+
+
+
+                                                                                       13
+
+===== PAGINA 14 =====
+
+Suponiendo un servicio RMI con Activatable. Dado el siguiente escenario:
+El servicio está funcionando y hay clientes solicitando servicios. De pronto se cae el
+demonio RMID. Se vuelve a levantar el RMID pero no se ejecuta el Server (que solicita el
+binding del servicio en el rmiregistry,etc).
+Si, debido a que Activatable está preparado para este caso. Al correr el server se envió cómo
+levantar el servant y esta información se persiste más allá de que el RMID se caiga, por lo que
+cuando el mismo es levantado y recibe el primer request para el servant se encarga de levantar
+al mismo (y al activation group si es necesario)
+
+Se codificó un servant de RMI como se indica a continuación. Donde BindService es una
+interfaz que cumple con las condiciones para ser remota y solo cuenta con los dos
+métodos que se ven a continuación. Indique por qué la forma de sincronización no es la
+recomendable excepto en casos muy específicos.
+
+
+
+
+Ese tipo de sincronización hace que el servicio sea serial y no pueda recibir llamados
+concurrentes. Cada cliente tiene que esperar que todos los que llegaron antes terminan. Esto
+hace que el servicio no sea eficiente en la mayoría de los casos.
+Donde se puede justificar ese tipo de sincronización es cuando los métodos son realmente
+simples, no tardan nada y hagan pocos operaciones. Por ejemplo actualizar una variable de
+instancia y volver.
+
+
+
+
+                                                                                       14
+
+===== PAGINA 15 =====
+
+Febrero 2019
+Para el siguiente código indique si el mismo es apto para utilizar en un ambiente
+concurrente. Justifique en ambos casos y en caso de no serlo propongo una solución.
+
+
+
+
+La clase es inmutable por lo que se puede considerar thread safe.
+Es correcto para usar en un ambiente concurrente porque la clase es inmutable, puede
+considerarse threadsafe. (Variables privadas y final, no hay setters, y cada vez que se hace
+append() se retorna una nueva instancia del objeto).
+
+
+
+
+                                                                                     15
+
+===== PAGINA 16 =====
+
+Dentro   de   un   sistema   que   se   reciben   las   notificaciones   de   los   re-tweets
+
+
+
+
+                                                                                      16
+
+===== PAGINA 17 =====
+
+17
+
+===== PAGINA 18 =====
+
+¿Cual es el beneficio de poder poner un servicio en estado inactivo en Activatable?
+El principal beneficio es poder liberar recursos que no se están utilizando, para que otros
+servicios los puedan usar.
+Porque si no se está usando, deja de consumir recursos, haciéndolo más eficiente. Además, al
+dejarlo desactivado persiste en la memoria.
+
+
+
+
+Indicar Verdadero o Falso La siguiente interfaz puede ser utilizada para un servicio remoto
+
+
+
+
+                                                                                     18
+
+===== PAGINA 19 =====
+
+Utilidad de serialVersionUID en una clase Serializable.
+
+
+
+
+Permite controlar las versiones de las clases que tienen el cliente y el servidor para ver si las
+mismas son compatibles. Si varía el valor no son compatibles y el sistema falla.
+
+Explicar que indica la capacidad de elasticidad que puede tener un cluster de trabajo o
+store distribuido. (doble)
+La elasticidad es la propiedad que incica que un nodo puede ser agregado o removido de un
+cluster sin necesidad de apagar al cluster y que de manera transparente se realicen todas las
+operaciones necesarias para soportar al nuevo mnodo.
+Es la capacidad de un cluster de modificar la cantidad de nodos que lo componen sin que el
+cluster quede offline completamente.
+
+
+
+
+                                                                                         19
+
+===== PAGINA 20 =====
+
+Una empresa que distribuye sus productos en distintas ciudades del mundo cuenta con
+datos correspondientes a las ventas que se registraron durante cierto período en las
+mismas. Cada valor del conjunto tiene la siguiente estructura
+
+
+
+
+                                                                             20
+
+===== PAGINA 21 =====
+
+Diciembre 2017
+Una empresa que distribuye sus productos en distintas ciudades del mundo cuenta con
+datos correspondientes a las ventas que se registraron durante cierto periodo en las
+mismas. Cada valor del conjunto tiene la siguiente estructura
+
+
+
+
+Se requiere un único string con los nombres de usuarios en minúsculas, ordenados ascendente
+mentes, sin repetidos y separados por comas.
+
+Dadas las siguientes clases
+
+
+
+
+ //Alternativa 1
+
+ usuarios3.stream()
+        .map(u -> u.getNombre().toLowerCase())
+        .sorted(String::compareTo).distinct().reduce((a,b)->a+","+b).orElse("");
+
+
+
+ //ALTERNATIVA 2
+
+ usuarios3.stream().map(u->u.getNombre().toLowerCase()).sorted(Comparator.natural
+ Order()).distinct().collect(Collectors.joining(", "));
+
+
+
+                                                                                    21
+
+===== PAGINA 22 =====
+
+Dado un servicio RMI utilizando UnicastRemoteObject y RMIRegistry, para registrar visitas
+y obtener dicho conteo
+
+
+
+
+Se codificó un servant de RMI como se indica a continuación. Donde BidService que
+cumple con las condiciones para ser remota y solo cuenta con los dos métodos que se
+ven a continuación . Indique la forma de sincronización no es la recomendable excepto en
+casos muy específicos.
+
+
+
+
+Indicar porque el utilizar un servidor de nombres ( que no sea el RMI Registry) permite que
+los servicios hechos en RMI garantice la transferencia de ubicación.
+
+
+
+
+                                                                                    22
+
+===== PAGINA 23 =====
+
+Indicar si al utilizar en el RMI Registry se está generando un sistema que respeta la
+transparencia de Fallas.
+
+
+
+
+Para el siguiente código indique si el mismo es apto para utilizar en ambito concurrente.
+Justifique en ambos casos y en caso de no serlo proponga una solución
+
+
+
+
+                                                                                  23
+
+===== PAGINA 24 =====
+
+Ejercicio de twitter. Query top 10 de los usuarios que llegaron a más gente con sus tweets,
+a partir de los re-tweets del mismo.
+-       Mapper emite (screen name del autor, cantidad de seguidores del retweet) (+ 1 por el que
+retwitteó, discutible).
+-       Reducer suma la cantidad de seguidores. Emite el total de seguidores para cada autor
+-       Se requiere procesamiento posterior para ordenar y obtener el top 10.
+
+Empresa que distribuye productos en ciudades.
+Tiene datos así: dd/mm/yy-ciudad valorMontoVenta. Query calcular el monto diario de
+ventas promedio para cada año por ciudad.
+-      Mapper corta la clave de entrada el año y la ciudad, por lo que emite (año-ciudad,
+monto).
+-      Reducer recibe los montos para cada año y ciudad, los suma obteniendo el total de
+ventas por año.
+-      Al terminar el procesamiento el reducer emite el total/365.
+-      No se requiere procesamiento posterior.
+
+Ejercicio lockCounterLock.
+No garantiza que ningún otro código de la clase pueda modificar la variable lockCounterLock ya
+que en el get no se le pasa la instancia para lockear.
+
+Ejercicio stack.
+No es apto para utilizar en un ambiente concurrente porque el peek y el isEmpty no tienen
+synchronized.
+
+RMI con Activable. El servicio está funcionando y hay clientes solicitando servicios. De
+pronto se cae el RMID Se vuelve a levantar el RMID pero no se ejecuta el Server. Los
+clientes que venían consumiendo el servicio podrán seguir consumiéndolo?
+Si, debido a que Activable está preparado para este caso. Al correr el server se envió como
+levantar el servant y esta información se persiste más allá de que el RMID se caiga, por lo que
+cuando el mismo es levantado y recibe el primer request para el servant, se encarga de levantar
+al mismo (y al activation group si es necesario).
+
+Forma de sincronización directamente sobre métodos enteros de una clase.
+Este tipo de sincronización hace que el servicio sea serial y no pueda recibir llamadas
+concurrentes. Cada cliente debe esperar a que todos los que llegaron antes terminen. Hace que
+no sea eficiente en la mayoría de los casos. Se puede justificar este tipo de sincronización si los
+métodos hacen cosas simples, y no tardan mucho.
+
+
+
+
+2018-07-04
+Función del Combiner.
+Funciona como un reducer dentro del Mapper. Se instancia 1 por cada valor emitido del Mapper.
+Acumula valores que devuelve antes de emitirlos. No espera a recibir todos los valores, emite
+por chunks.
+
+
+                                                                                           24
+
+===== PAGINA 25 =====
+
+Split Brain en Hazelcast.
+Split brain se provoca cuando un cluster se parte en dos por algún problema de comunicación de
+red. Esto provoca que cada parte del cluster comience a actuar como un cluster independiente
+recibiendo escrituras y lecturas.
+Si en algún momento el problema de comunicación se resuelve y las partes vuelven a verse
+surge el potencial problema de como mergear las escrituras que conflictúan en cada parte del
+cluster. Esto se puede dar en hazelcast y el framework tiene configuración para poder indicarle
+cómo resolver estos conflictos.
+
+
+Ejercicio de twitter. Query para cada hashtag cuantas veces fue tweeteado.
+-      Mapper emite (hashtag, id tweet de origen).
+-      Reducer emite el (hashtag, cantidad de tweets).
+-      No se requiere procesamiento posterior.
+
+
+Características necesarias para que una interfaz pueda ser usada como interfaz del
+servicio remoto?
+-      El RMID debe estar activo.
+-      La interfaz debe ser exportada utilizando UnicastRemoteObject o Activable.
+-      Todo método remoto de dicha interfaz debe lanzar al menos la excepción
+RemoteException.
+-      Todo objeto remoto utilizado como parámetro debe ser declarado mediante su interfaz
+remota.
+-      La interfaz debe extender de la interfaz Remote.
+
+Servicio de RMI con UnicastRemoteObject y RMIRegistry para registrar visitas y contarlas.
+Los clientes A y B tienen la referencia al servant, así que no la pierden cuando el Registry se
+cae. Pueden consultar bien. El cliente C no tenía la referencia, se la pide al Registry, pero como
+éste no hizo rebind con el servant, no tiene la referencia y no puede pasársela.
+
+At least once.
+Un cliente envía un mensaje al servidor y espera una respuesta. Si después de determinado
+tiempo no la tiene, lo envía otra vez. Se puede llegar a ejecutar más de una vez, pero siempre al
+menos una
+
+Ejercicio de twitter. Query ranking de tweets por su cantidad de likes.
+-       Mapper emite (id tweet original, likes).
+-       Reducer se mantiene una variable con la cantidad de likes vista hasta el momento. Si la
+cantidad de likes que recibe en un par (id, likes) es mayor que la de ahora, se actualiza. Al
+finalizar retorna el id con el valor de esa variable como valor.
+-       Es necesario ordenar los pares y obtener el top 10 posteriormente.
+
+Restricción que presenta Cassandra a la hora de realizar filtros en sus consultas.
+Cassandra permite realizar filtros solo por los elementos de la primary key. Esta restricción se
+debe a como inicializa la info, Cassandra no tiene índices si no que indiza por los campos de la
+
+
+
+                                                                                          25
+
+===== PAGINA 26 =====
+
+primary en el file system. El problema es que si sobre la misma data hay que realizar varias
+consultas diferentes, probablemente haya que crear diversas tablas. “Una tabla por query”.
+La restricción que presenta Cassandra es que solo permite filtrar en el where por la primary key.
+Esta restricción se debe a cómo indexa la información. Cassandra no tiene índices si no que
+indexa por los campos de la primary en el file system. Por lo cual cada consulta tiene una tabla
+con la primary dependiente de qué campos pondré en el where.
+
+Beneficio de poder poner un servicio en estado inactivo en Activable.
+Poder liberar recursos que no se están utilizando para que otros servicios los puedan usar.
+
+Interfaz se puede utilizar en un servicio remoto?
+Si, extiende Remoto, sus métodos tiran RemoteException, son públicos y todos los objetos
+parámetros son Built-in, y por lo tanto serializables.
+
+
+Ejercicio de valores por ciudad por año. Query de año con mayor monto por ciudad.
+-      Mapper: Emite como clave: la ciudad y como valor un par año (extraído de la fecha) y
+monto de ventas.
+-      Reducer: El reducer acumula en un mapa con clave el año y con valor la suma de los
+montos para dicho año. Al finalizar: El reducer emite el año con mayor monto de los que están
+en el mapa (recorre el mismo buscando la clave con mayor valor).
+
+Alternativa: Emitir ciudad y año como clave y como valor montos. El reducer suma los montos y
+los emite y en un post proceso se selecciona para cada ciudad cual es el año con mayor monto.
+
+
+
+
+Diciembre 2017
+Ejercicio de usuarios con Java 8. Cantidad de usuarios menores de edad agrupados por
+provincia.
+users.stream()
+.filter(u -> u.getEdad() < 18 && u.getVivienda()!=null)
+.collect(Collectors.toMap(u->users.getVivienda().getProvincia(),
+Collectors.counting())
+
+
+Por qué usar un servidor de nombres permite que los servicios hechos en RMI garanticen
+la transparencia de ubicación.
+Transparencia de ubicación se refiere a que el usuario no sepa la ubicación exacta del servidor.
+Tener un servidor de nombres provee una abstracción entre el usuario y los servicios. El usuario,
+para poder conectarse al servicio, le pedirá al servidor de nombres la referencia al server.
+
+Indicar si al utilizar el RMI Registry se está generando un sistema que respeta la
+Transparencia de Fallas.
+El uso específico del RMI Registry no nos dice nada acerca de la transparencia de fallas, pero al
+usar RMI Registry podemos asumir que se está usando RMI, que hace que exista un Single
+
+
+
+                                                                                          26
+
+===== PAGINA 27 =====
+
+Point of Failure, por lo tanto el usuario puede enterarse de fallas en caso de que hubiera.
+Justamente el concepto de transparencia de fallas dice que el usuario no debe enterarse de los
+errores.
+
+
+CountingFactorizer implements Servlet. Ambiente concurrente?
+No, porque hace ++count que, al ser un Long, devuelve una nueva instancia del objeto, pierde el
+efecto del syncronized colocado. Se puede declarar la variable como atómica (AtomicLong), o se
+pueden hacer los métodos syncronized.
+
+
+
+
+Febrero 2020
+Suponiendo que una instancia del siguiente objeto Locker quiere usarse para realizar
+locks. La idea que es un usuario pide Lock mediante un texto y si no está pedido se
+devuelve true y si está se devuelve false. El objeto quiere utilizarse entre varios threads
+que ejecutan concurrentemente. Indicar si el mismo tiene, o no, riesgos de utilizarse en
+dicha situación. Si el código puede fallar, indique como y cual puede ser una solución a
+dicho problema.
+
+
+
+
+Supongamos un sitio de reviews de películas que modela sus datos
+
+
+
+
+                                                                                       27
+
+===== PAGINA 28 =====
+
+Una instancia de la siguiente clase se quiere usar para compartir entre threads, los
+potenciales valores de estados de una aplicación. Indicar, si existen, cuáles son los
+riesgos de utilizar dicha instancia y las posibles soluciones para mitigar los problemas
+indicados.
+
+
+
+
+Preguntas de Final - POD
+
+En Hazelcast por defecto ¿Cómo se selecciona al nodo dueño de una partición?
+Las particiones son distribuidas uniformemente entre los nodos del cluster por lo que cada uno
+recibe (cantidadDeParticiones/cantidadDeNodos) particiones.
+La relación partición ->owner se guarda en una tabla de particiones, replicada por los nodos del
+cluster.
+(Agregaría que el nodo más viejo es el Coordinador y genera esa tabla, respondiendo a la
+pregunta de cómo se selecciona el dueño)
+
+
+
+
+                                                                                        28
+
+===== PAGINA 29 =====
+
+Explicar cuál es la función del Combiner en el paradigma de programación distribuido
+MapReduce.
+
+El combiner se utiliza únicamente con streams paralelos y sirve para justamente combinar las
+reducciones de cada stream paralelo. Acumula hasta que se acaban una cierta cantidad de
+valores (chunk) y se emite ese resultado parcial.
+Alt: el combiner hace de reducer post-mapeo pero con un límite llamado chunk (acumula “chunk”
+cantidad de valores y los manda). Se usa para reducir la cantidad de paquetes mandados al
+siguiente paso del MapReduce
+
+Indicar cual es la garantía de la semántica At least once.
+
+El cliente envía el mensaje y espera que el servidor envía una respuesta que indique que el
+mensaje se ejecutó. Si pasa un tiempo sin recibir dicha respuesta el cliente reintenta el mensaje.
+De esta manera se garantiza que se ejecute pero puede pasar que se ejecute más de una vez.
+
+Indicar por qué utilizar un servidor de nombres (que no sea el RMI Registry) permite que
+los servicios hechos en RMI garantice la transparencia de ubicación.
+
+Porque aísla el objeto remoto del cliente mediante un servidor de nombres. De ese modo se
+podría cambiar la ubicación física del objeto remoto pero el cliente no se enteraría.
+
+Indicar si en el RMI Registry se está generando un sistema que respeta la transparencia
+de fallas.
+
+No, porque el RMI Registry es un SPOF. Como es único, si falla, falla todo el sistema.
+
+Indicar que significa que un cliente utilice la estrategia de server side pushing para
+obtener la respuesta de un servicio remoto de manera no bloqueante.
+
+Significa que cuando el cliente llama al método que realizará el procesamiento, este le otorgará
+al servidor una manera para que el servidor le avise al cliente cuando terminó con esa tarea.
+
+El cliente le pasa al servidor un callback para que este le indique cuando termina de ejecutar la
+request. Esta estrategia es no bloqueante porque el cliente puede seguir procesando mientras
+espera la respuesta del servidor.
+
+¿Cómo funciona el algoritmo de Distributed Garbage Collection para Remote Garbage
+Collector?
+
+Es un algoritmo distribuido que se basa en el conteo de referencias. El contador se mantiene
+coordinando los GCs de los clientes y servidores. Es complejo y difícil de mantener.
+Busca la cantidad de referencias que tiene un objeto. Es un trabajo difícil ya que algunos están
+referenciados remotamente, pero los cuenta y elimina aquellas que no están siendo utilizadas
+por nadie.
+
+Indicar cual es la función del Stub en un ambiente RMI.
+
+
+
+
+                                                                                          29
+
+===== PAGINA 30 =====
+
+El Stub funciona dentro del cliente y se comunica remotamente con el Skeleton dentro del server
+para que el cliente pueda utilizar los métodos del objeto remoto como si los estuviera usando
+localmente.
+Actúa como proxy en el cliente. Implementa los mismos métodos de la interfaz remota, por lo
+que se encarga de recibir el pedido del cliente y pasarlo al servidor, precisamente, al Skeleton
+del servidor que se comunica con el Servant- Esperará la respuesta para luego recibirla y
+pasársela al cliente.
+
+Indicar cuál es la función de los siguientes elementos en un ambiente RMI
+○      Interfaz remota
+○      Servant
+La interfaz remota es la que define qué funcionalidad tendrá el objeto remoto. Define los
+métodos que tiene que implementar si o si el objeto remoto.
+El Servant es el objeto remoto, que es el que implementa la interfaz remota y luego será
+publicado para que un cliente remoto lo pueda consumir.
+
+
+Explicar la estrategia que utiliza RMI para lograr que el llamado a los métodos remotos
+cumpla la transparencia de acceso requerida por la ISO.
+La transparencia de acceso se cumple por diseño. Las llamadas son a través de interfaces que
+"parecen" locales, se utilizan middlewares para ocultar la comunicación por red y hasta los
+llamados a métodos remotos son bloqueantes igual que los llamados locales.
+
+
+
+
+                                                                                        30
+
+===== PAGINA 31 =====
+
+25-09-2017
+
+
+
+
+             31
+
+===== PAGINA 32 =====
+
+32
+
+===== PAGINA 33 =====
+
+Se requiere hacer un sistema para fiscalizar una votación donde los fiscales de cada
+partido pueden registrarse para recibir la información del comienzo
+
+
+
+
+                                                                             33
+
+===== PAGINA 34 =====
+
+34
+
+===== PAGINA 35 =====
+
+35
+
+===== PAGINA 36 =====
+
+2021-12-15
+Una instancia de la siguiente clase se quiere usar para compartir entre threads, los
+potenciales valores de estados de una aplicación. Indicar si existen cuales son los riesgos
+de utilizar dicha instancia y las posibles soluciones para mitigar los problemas indicados
+
+
+
+
+El riesgo que existe es que la variable state puede ser modificada desde otro thread y tener
+problema de consistencia.
+Una posible mitigación sería que el método getStates() retorne states.clone(), para que cada
+invocacion retorna una copia del mismo.
+
+Dadas las siguientes clases:
+
+
+
+
+ //ALTERNATIVA 1
+
+ Map<String, Integer> aux2 = usuarios2.stream().filter(u -> u.getEdad()<
+ 18).collect(Collectors.toMap(u->u.getVivienda().getProvincia().toUpperCa
+ se(),u -> 1,Integer::sum));
+
+ //ALTERNATIVA 2
+
+ Map<String, Integer> aux3 = usuarios2.stream()
+                            .filter(u -> u.getEdad()< 18)
+                            .map(usuario ->
+ usuario.getVivienda().getProvincia().toUpperCase())
+
+ .collect(Collectors.toMap(u->u,u->1,Integer::sum));
+ //ALTERNATIVA 3
+
+
+
+                                                                                     36
+
+===== PAGINA 37 =====
+
+ Map<String, Long> aux4 = usuarios2.stream()
+        .filter(u -> u.getEdad()< 18)
+        .map(usuario ->
+ usuario.getVivienda().getProvincia().toUpperCase())
+        .collect(Collectors.groupingBy(u->u,Collectors.counting()));
+
+
+Indicar cuál es la función del Servant en un ambiente RMI:
+
+Es el objeto encargado de realizar “realmente” las operaciones del servicio.Para ello reside en el
+servidor, implementa la interfaz remota (o interfaces) y ejecuta las operaciones del servicio. Más
+allá de que implementa una interfaz remota, su ejecución es local y no cambia si se lo llamó
+remotamente o no.
+
+
+Indicar cuál es la función del Servidor de Nombres den un ambiente RMI:
+
+Servidor de Nombres:
+
+Es un servicio que provee una capa de abstracción entre los usuarios y los recursos
+compartidos. Permite registrar al servicio a partir de una estructura lógica y que un cliente utilice
+la misma para obtener los recursos. Es como un mapping nombre-objeto.
+
+
+
+Indicar cual es la garantía de la semántica At most once:
+
+El servidor se encarga de asegurarse que el mensaje una vez ejecutado no se vuelva a ejecutar
+(a veces el cliente colabora). Lo que no hay garantías es de que el mensaje llegue al servidor.
+Por lo que se ejecuta 0 ó 1 vez.
+
+
+
+
+                                                                                             37
+
+===== PAGINA 38 =====
+
+Supongamos un sitio de reviews de películas que modela sus datos.
+indicar el reviewer ochentoso mas popular donde …
+
+
+
+
+Entrada List<Peliculas>
+
+Mapper:
+    ● El mapper retornara para cada película que sea de los 80, para cada review de la misma,
+       su nombre y los likes.
+    ● Salida: username-likes.
+Reducer:
+    ● Suma para cada usuario la cantidad de likes del mismo.
+    ● Salida: username-cantidad total de likes.
+Collator:
+    ● Ordenar de mayor a menor popularidad y retornar el primero.
+    ● Salida: username del usuario mas popular
+
+
+
+
+                                                                                      38
+

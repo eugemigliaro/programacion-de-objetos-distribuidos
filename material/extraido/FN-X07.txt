@@ -1,0 +1,978 @@
+FUENTE: FN-X07
+TITULO: Finales de julio 2018, diciembre 2018, julio 2019 y diciembre 2021: capturas de Campus
+ORIGINAL: material/externo/finales/pod-finales-2018-2021-enunciados.pdf
+PAGINAS: 29
+NOTA: se omitieron los nombres de los alumnos (p. 1 y 21, que en el PDF son imágenes
+sin texto; no regenerar este archivo). Las páginas 7 a 20 son
+imágenes sin texto: su transcripción manual está en FN-X07-capturas.txt.
+
+===== PAGINA 1 =====
+
+7/5/2018                                                     Revisar envío de evaluación: Final de Julio 1 – (20172Q)...
+
+                                                                                                                                 [alumno]     1
+           Mis Cursos         Mis Cursos         Mis Anuncios        Mi Calendario           Mis Archivos           Mis Organizaciones            Web ITBA
+
+
+
+    (20172Q) 72.42 - Programacion de Objetos Distribuidos - Comisión: S                        Contenido     ...   Finales
+    Revisar envío de evaluación: Final de Julio 1
+
+
+
+
+           Revisar envío de evaluación: Final de Julio 1
+
+
+
+              Usuario               [alumno]
+              Curso                 (20172Q) 72.42 - Programacion de Objetos Distribuidos - Comisión: S
+              Evaluación            Final de Julio 1
+              Iniciado              4/07/18 18:10
+              Enviado               4/07/18 18:42
+              Fecha de              4/07/18 21:30
+              vencimiento
+              Estado                Completado
+              Puntuación del        80,00000 de 100,00000 puntos
+              intento
+              Tiempo                31 minutos de 2 horas
+              transcurrido
+              Resultados            Todas las respuestas, Respuestas enviadas, Respuestas correctas, Comentarios, Preguntas respondidas
+              mostrados             incorrectamente
+
+
+              Pregunta 1                                                                                                   2,00000 de 5,00000 puntos
+
+                           Dadas las siguientes clases:
+
+                           public class Usuario {
+                             private String id;
+                             private Vivienda vivienda;
+                             private String nombre;
+                             private int edad;
+                             // getters
+                           }
+
+                           class Vivienda {
+                             private Optional<String> barrio;
+                             private String ciudad;
+                             private String provincia;
+                             private String pais;
+                             // getters
+                           }
+
+                           Partiendo de una lista de Usuario llamada users y utilizando streams y funcionalidades de Java 8, indicar:
+
+                           El número de usuarios por barrio para los usuarios que viven en la ciudad “Córdoba” del país “Argentina”. En
+                           caso de que el usuario no tenga un barrio de nido, indicar al barrio como "Desconocido".
+
+                            Respuesta     users.stream().map(users::getVivienda). lter(v -
+                            seleccionada: > v.getPais().equals("Argentina") && v.getCiudad().equals("Córdoba")).collect(Collectors.toMap( v -
+                                          > v.getBarrio().orElse("Desconocido"), 1, (u,v) -> {u + v});
+                            Respuesta      [Ninguna]
+                            correcta:
+                            Comentarios
+                            para                  users::getVivienda no es válido (seria Usuario::getVivienda)
+                            respuesta:            el segundo parametro del toMap es una funcion, debería ser "v->1".
+                                                  O con dos parametros y que el segundo sea Collectors.counting().
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_61624_1&course_id=_5480_1&content_id=_107311_1&outcome_id=_66381_1&out…          1/6
+
+===== PAGINA 2 =====
+
+7/5/2018                                                          Revisar envío de evaluación: Final de Julio 1 – (20172Q)...
+
+
+
+
+            Pregunta 2                                                                                                          5,00000 de 5,00000 puntos
+
+                        Analizar el siguiente código e indicar cual es el resultado del mismo:
+
+                        ...
+                           nal List <String>
+
+                              list = Arrays.asList("John", "Paul", "Ringo", "George")
+                            ;
+                        int sum = 0;
+                        list.forEach(e -> {
+                            sum += e.length();
+                        });
+                        System.out.println(sum);
+                        ...
+
+
+                        Respuesta                Esto no funciona ya que tiene que ser nal o no se tiene que modi car la variable. No corre,
+                        seleccionada:            tira error en la línea donde se trata de modi car sum
+                        Respuesta                [Ninguna]
+                        correcta:
+                        Comentarios para [No se ha dado ninguna]
+                        respuesta:
+
+
+
+
+            Pregunta 3                                                                                                          5,00000 de 5,00000 puntos
+
+                        Indicar si es correcto que en el siguiente código:
+                        public class Servlet {
+
+                            private Object lockCounterLock;
+                            private int counter;
+
+                            public void responseRequest(Request request) {
+                              ...
+                              synchronized (lockCounterLock) {
+                                  ...
+                                  counter ++;
+                              }
+                              ...
+                            }
+
+                            public synchronized int getCount(){
+                              return counter;
+                            }
+
+
+                        }
+
+
+                        La instrucción
+                        synchronized (lockCounterLock) {
+                        ...
+                        }
+                        indica que ningún otro código de la clase puede modi car la variable lockCounterLock
+                        Respuesta seleccionada:           Falso
+                        Respuestas:                   Verdadero
+                                                          Falso
+
+
+
+
+            Pregunta 4                                                                                                          3,00000 de 5,00000 puntos
+
+                        Explicar cuál es la función del Combiner en el paradigma de programación distribuido MapReduce.
+
+                        Respuesta
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_61624_1&course_id=_5480_1&content_id=_107311_1&outcome_id=_66381_1&out…         2/6
+
+===== PAGINA 3 =====
+
+7/5/2018                                                     Revisar envío de evaluación: Final de Julio 1 – (20172Q)...
+                        seleccionada:            La función del combiner es combinar lo que llega del map, para luego pasarlo por el
+                                                 reduce. Es algo que se agrega
+                        Respuesta correcta:      [Ninguna]
+                        Comentarios para         Quedo inconclusa la respuesta "Es algo que se agrega ...".
+                        respuesta:
+
+
+
+
+            Pregunta 5                                                                                                      0,00000 de 5,00000 puntos
+
+                        Indicar que signi ca que un sistema de store cumpla con el modelo de consistencia eventual.
+
+                        Respuesta             Que se hace consistente cuando alguien quiere leer, si nadie esta leyendo lo que se escribió
+                        seleccionada:         y fue modi cado no se replica la escritura.
+                        Respuesta correcta: [Ninguna]
+                        Comentarios para      Consistencia eventual no depende de la lectura.
+                        respuesta:
+                                              Es que la escritura se hace consistente con el tiempo si no hay otra escritura
+
+
+
+
+            Pregunta 6                                                                                                     5,00000 de 10,00000 puntos
+
+                        Explique el concepto de Split Brain. ¿Puede ocurrir utilizando el framework Hazelcast? Si es así, ¿cómo?
+
+                        Respuesta     Si puede ocurrir. Esto sucede cuando se tiene un proceso. Y en un determinado momento pasa
+                        seleccionada: algo que hace que se separen , y luego van a estar dos procesos separados que en realidad son el
+                                      mismo. Cuando emiten una clave puede haber con icto, porque no se sabe de donde vino.
+                        Respuesta       [Ninguna]
+                        correcta:
+                        Comentarios El concepto de split brain es de storage no de procesamiento, la idea está igual ahi escondida es
+                        para        cuando el cluster se separa en dos y ambos reciben una clave
+                        respuesta:
+
+
+
+
+            Pregunta 7                                                                                                10,00000 de 10,00000 puntos
+
+                        Una empresa que distribuye sus productos en distintas ciudades del mundo cuenta con datos
+                        correspondientes a las ventas que se registraron durante cierto período en las mismas. Cada valor del
+                        conjunto tiene la siguiente estructura:
+                                                              “dd/mm/yyyy-ciudad” valorMontoVenta
+
+                              Ejemplo: '10/10/2015­Granada' 4000.30 significa que el 10 de Octubre del 2015 en la ciudad
+                        de Granada las ventas fueron de 4000.30 pesos. Y hay un "registro" único para cada par día y ciudad.
+                                Sin codificar, indique en palabras:
+                                  a. ¿Cuáles serían el comportamiento del Mapper y la clave y el valor que emite?
+                                  b. ¿Cuál sería el comportamiento del Reducer para obtener el valor final?
+                             Para la siguiente query:
+
+                             Calcule el monto promedio de ventas diario para cada año y ciudad.
+
+                             Aclaración
+
+                             Es una estadística por lo se puede tomar que todos los años tiene 365 días (no hay bisiestos)
+
+
+                        Respuesta             a. El comportamiento del mapper sería tener una clave (año ciudad) y un valor que es el
+                        seleccionada:         monto, cuando le llega el dd/mm/yyyy-ciudad valor.
+                                              Deberia sacar el valor del año y de la ciudad, crear una clase a partir de esos valores y
+                                              emitirlos
+                                              b. Luego en el reducer se va sumando el monto para cada key y emite el valor dividido por
+                                              365
+
+
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_61624_1&course_id=_5480_1&content_id=_107311_1&outcome_id=_66381_1&out…     3/6
+
+===== PAGINA 4 =====
+
+7/5/2018                                                   Revisar envío de evaluación: Final de Julio 1 – (20172Q)...
+                        Respuesta            [Ninguna]
+                        correcta:
+                        Comentarios para [No se ha dado ninguna]
+                        respuesta:
+
+
+
+
+            Pregunta 8                                                                                              10,00000 de 10,00000 puntos
+
+
+                        Dentro de un sistema se reciben las notificaciones de los re­tweets realizados para una campaña a partir
+                        de un criterio de busqueda (cierto hashtag, por ejemplo). Al terminar la misma, las notificaciones
+                        obtenidas son enviadas a un sistema map­reduce para su procesamiento y obtener estadísticas. El
+                        proceso entonces recibe en el mapper:
+                                        Como clave el id del re­tweet.
+                                        Como valor los siguientes datos:
+                                            screen name del usuario que realizó el re­tweet
+                                            Id del tweet original re­tweeteado.
+                                            Screen name del autor del tweet.
+                                            Cantidad de seguidores del autor del tweet.
+                                            El país donde se realizó el tweet.
+                                            Cantidad de seguidores del que realizó el re­tweet.
+                                            Likes del tweet al momento de realizarse el re­tweet.
+                                            Fecha del re­tweet
+                                            Un set con los hashtags del tweet.
+                                Sin codificar, indique:
+                                     Cuál es el procesamiento en el mapper y qué clave y valor emite.
+                                     Cuál es el procesamiento y el valor de respuesta del reducer.
+                                     Si se requiere algún procesamiento posterior al reducer para obtener la respuesta final.
+                                Para la siguiente query:
+
+
+                                  Por cada hashtag cuántas veces fue tweeteado (no retweeteado, solo tweteado).
+
+
+                        Respuesta         El procesamiento que haría el mapper es le va llegar un (idRetweet, data) y va a emitir por cada
+                        seleccionada:     hashtag que se tiene en el set de hashtags, el hastag y el id de tweet origen
+                                          Luego en el reducer lo que va a pasar es que se va a tener un Set con los id de tweet origen
+                                          (para que no haya repetidos) y luego emite el hashtag con el size del set.
+                                          No se requiere un procesamiento posterior al reducer para obtener la respuesta nal
+                        Respuesta         [Ninguna]
+                        correcta:
+                        Comentarios     [No se ha dado ninguna]
+                        para respuesta:
+
+
+
+
+            Pregunta 9                                                                                              10,00000 de 10,00000 puntos
+
+                        Explicar el proceso y las componentes que se involucran desde el momento que el RMID recibe un mensaje para
+                        un servicio que fue registrado pero no está activo.
+
+
+
+                        Respuesta     El RMID recibe el servicio que se lo pasa al Activator, el Activator ve que el servicio esta registrado
+                        seleccionada: pero no esta activo. Va a buscar el ActivationGroup, le tira una exepcion que el mismo agarra y
+                                      luego crea el Activation Group, el Activator le pasa al Activaton Group el Activator Group ID y el
+                                      Desc, que le dice como crear el Servant. Luego el Activator Group crea el servant, y el servant se
+                                      encarga de correr la funcion y lo devuelve
+                        Respuesta       [Ninguna]
+                        correcta:
+                        Comentarios [No se ha dado ninguna]
+                        para
+
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_61624_1&course_id=_5480_1&content_id=_107311_1&outcome_id=_66381_1&out…   4/6
+
+===== PAGINA 5 =====
+
+7/5/2018                                                   Revisar envío de evaluación: Final de Julio 1 – (20172Q)...
+                        respuesta:
+
+
+
+
+            Pregunta 10                                                                                             10,00000 de 10,00000 puntos
+
+                        ¿De las siguientes características cuáles son necesarias para que una interfaz pueda ser utilizada como
+                        una interfaz de servicio remoto?:
+
+                        Respuestas
+                        seleccionadas:          Todo método remoto de dicha interfaz debe lanzar al menos la excepción
+                                                RemoteException.
+
+                                                Todo objeto remoto utilizado como parámetro debe ser declarado mediante su
+                                                interfaz remota
+                                                     La interfaz debe extender de la interface Remote.
+                        Respuestas:             El RMID debe estar activo.
+                                                La interfaz debe ser exportada utilizando UnicastRemoteObject o Activatable.
+
+                                                Todo método remoto de dicha interfaz debe lanzar al menos la excepción
+                                                RemoteException.
+
+                                                Todo objeto remoto utilizado como parámetro debe ser declarado mediante su
+                                                interfaz remota
+                                                     La interfaz debe extender de la interface Remote.
+
+
+
+            Pregunta 11                                                                                             10,00000 de 10,00000 puntos
+
+                        Dado un servicio RMI utilizando UnicastRemoteObject y el RMIRegistry, para registrar visitas y obtener dicho
+                        conteo.
+
+                        Dado los siguientes eventos
+
+                               T0: Los clientes A y B obtienen la referencia al servant.
+                               T1: El cliente A realiza 5 registros de visitas.
+                               T2: El cliente B pide la cantidad de visitas y obtiene 5.
+                               T3: El RMIRegistry se cae
+                               T4: Los operadores del sistema levantan una nueva instancia del RMIRegistry
+
+                        Indicar que sucede cuando:
+
+                               T5: Cliente A solicita la cantidad de visitas.
+                               T6: Cliente B registra una nueva visitas.
+                               T7: Cliente C pide al RMIRegistry la referencia al servant y solicita la cantidad de visitas.
+
+                        Respuesta                En T5 le dice 5
+                        seleccionada:            En T6 B puede registrar una nueva visita
+                                                 En T7 C puede conocer la referencia al RMIRegistry pero no puede conectarse al servant
+                                                 porque no hizo rebind
+                        Respuesta correcta:      [Ninguna]
+                        Comentarios para         [No se ha dado ninguna]
+                        respuesta:
+
+
+
+
+            Pregunta 12                                                                                                  5,00000 de 5,00000 puntos
+
+                        Indicar cual es la garantía de la semántica At least once.
+
+                        Respuesta     La garantia de At least once es que se va a correr por lo menos una vez. Se puede correr mas de
+                        seleccionada: una vez. Si no se obtiene respuesta y se manda de vuelta y ya se habia corrido se corre de vuelta
+                        Respuesta        [Ninguna]
+                        correcta:
+
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_61624_1&course_id=_5480_1&content_id=_107311_1&outcome_id=_66381_1&out…   5/6
+
+===== PAGINA 6 =====
+
+7/5/2018                                                      Revisar envío de evaluación: Final de Julio 1 – (20172Q)...
+                         Comentarios     [No se ha dado ninguna]
+                         para
+                         respuesta:
+
+
+
+
+              Pregunta 13                                                                                                   5,00000 de 10,00000 puntos
+
+                         ¿Cómo es el pasaje de parámetros en RMI para los siguientes tipos de parámetros?
+
+                                Objetos No Remotos
+                                Objetos Remotos
+
+                         Respuesta                Para objetos no remotos, si es built in se pasa el valor, y si no se serializa y se pasa pero
+                         seleccionada:            también por valor
+                                                  Para objetos remotos, se serializa y se pasa por valor. Hay algunos casos en los que se
+                                                  puede pasra por referencia
+                         Respuesta correcta:      [Ninguna]
+                         Comentarios para         Objeto remoto es por referencia siempre,
+                         respuesta:
+           jueves 5 de julio de 2018 16H01' ART
+
+
+
+                                                                                                                                              ← Aceptar
+
+
+
+
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_61624_1&course_id=_5480_1&content_id=_107311_1&outcome_id=_66381_1&out…       6/6
+
+===== PAGINA 7 =====
+
+
+===== PAGINA 8 =====
+
+
+===== PAGINA 9 =====
+
+
+===== PAGINA 10 =====
+
+
+===== PAGINA 11 =====
+
+
+===== PAGINA 12 =====
+
+
+===== PAGINA 13 =====
+
+
+===== PAGINA 14 =====
+
+
+===== PAGINA 15 =====
+
+
+===== PAGINA 16 =====
+
+
+===== PAGINA 17 =====
+
+
+===== PAGINA 18 =====
+
+
+===== PAGINA 19 =====
+
+
+===== PAGINA 20 =====
+
+
+===== PAGINA 21 =====
+
+19/2/2019                                                Revisar envío de prueba: Final Diciembre 18-02 – (20182Q...
+
+                                                                                                        [alumno]        13
+                                                              Mis Anuncios               Mi información                 Mis Organizaciones
+
+
+
+     (20182Q) 72.42 - Programacion de Objetos Distribuidos - Comisión: S                                        Material Didáctico    Evaluación
+     Revisar envío de prueba: Final Diciembre 18-02
+
+
+
+
+            Revisar envío de prueba: Final Diciembre 18-02
+
+
+
+               Usuario             [alumno]
+               Curso               (20182Q) 72.42 - Programacion de Objetos Distribuidos - Comisión: S
+               Prueba              Final Diciembre 18-02
+               Iniciado            21/12/18 18:17
+               Enviado             21/12/18 19:01
+               Fecha de            21/12/18 23:00
+               vencimiento
+               Estado              Completado
+               Puntuación del 9,5 de 10 puntos
+               intento
+               Tiempo              43 minutos de 2 horas
+               transcurrido
+               Resultados          Todas las respuestas, Respuestas enviadas, Respuestas correctas, Comentarios,
+               mostrados           Preguntas respondidas incorrectamente
+
+
+               Pregunta 1                                                                                              0,5 de 0,5 puntos
+
+                             Para el siguiente código indique si el mismo es apto para utilizar en un ambiente
+                             concurrente. Justi que en ambos casos y en caso de no serlo proponga una solución.
+
+                                    public class StringBuffer {
+                                        private String buffer;
+                                        private int length;
+
+
+                                          public StringBuffer() {
+                                              this("");
+                                          }
+
+
+                                          public StringBuffer(final String buffer) {
+                                              this.buffer = buffer;
+                                              length = buffer.length();
+                                          }
+
+
+                                          public StringBuffer append(final String suffix) {
+                                              return new StringBuffer(buffer + suffix);
+                                          }
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_90605_1&course_id=_8100_1&content_id=_139508_1&outcome_id=_96290_1&out…   1/9
+
+===== PAGINA 22 =====
+
+19/2/2019                                                Revisar envío de prueba: Final Diciembre 18-02 – (20182Q...
+
+
+
+                                          public int getLength() {
+                                              return length;
+                                          }
+
+
+                                          @Override
+                                          public String toString() {
+                                              return buffer;
+                                          }
+                                     }
+
+
+
+
+                              Respuesta     Es correcto para ser utilizado en un ambiente concurrente pues el
+                              seleccionada: objeto es inmutable. Las variables que tiene son privadas y no se
+                                            modi can, no hay seters y cada vez que se hace append(...) se retorna
+                                            una nueva instancia del objeto.
+                              Respuesta             La clase es inmutable por lo que se puede considerar thread safe
+                              correcta:
+                              Comentarios [No se ha dado ninguna]
+                              para
+                              respuesta:
+
+
+
+
+               Pregunta 2                                                                                              1 de 1 puntos
+
+                             Indicar si es correcto que en el siguiente código:
+                              public class Servlet {
+
+                                  private Object lockCounterLock;
+                                  private int counter;
+
+                                  public void responseRequest(Request request) {
+                                    ...
+                                    synchronized (lockCounterLock) {
+                                        ...
+                                        counter ++;
+                                    }
+                                    ...
+                                  }
+
+                                  public synchronized int getCount(){
+                                    return counter;
+                                  }
+
+
+                              }
+
+
+                             La instrucción
+                             synchronized (lockCounterLock) {
+                             ...
+                             }
+                             indica que ningún otro código de la clase puede modi car la variable
+                             lockCounterLock
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_90605_1&course_id=_8100_1&content_id=_139508_1&outcome_id=_96290_1&out…   2/9
+
+===== PAGINA 23 =====
+
+19/2/2019                                                Revisar envío de prueba: Final Diciembre 18-02 – (20182Q...
+
+                              Respuesta seleccionada:           Falso
+                              Respuestas:                       Verdadero
+                                                                Falso
+
+
+
+
+               Pregunta 3                                                                                              1 de 1 puntos
+
+
+                             Dentro de un sistema se reciben las notificaciones de los re­tweets realizados
+                             para una campaña a partir de un criterio de busqueda (cierto hashtag, por
+                             ejemplo). Al terminar la misma, las notificaciones obtenidas son enviadas a un
+                             sistema map­reduce para su procesamiento y obtener estadísticas. El proceso
+                             entonces recibe en el mapper:
+                                               Como clave el id del re­tweet.
+                                               Como valor los siguientes datos:
+                                                   screen name del usuario que realizó el re­tweet
+                                                   Id del tweet original re­tweeteado.
+                                                   Screen name del autor del tweet.
+                                                   Cantidad de seguidores del autor del tweet.
+                                                   El país donde se realizó el tweet.
+                                                   Cantidad de seguidores del que realizó el re­tweet.
+                                                   Likes del tweet al momento de realizarse el re­tweet.
+                                                   Fecha del re­tweet
+                                                   Un set con los hashtags del tweet.
+                                       Sin codificar, indique:
+                                              Cuál es el procesamiento en el mapper y qué clave y valor emite.
+                                              Cuál es el procesamiento y el valor de respuesta del reducer.
+                                              Si se requiere algún procesamiento posterior al reducer para
+                                              obtener la respuesta final.
+                                       Para la siguiente query:
+                                          El ranking de tweets por su cantidad de likes (Aclaración: un retweet
+                                          no tiene likes, solo el tweet original y supongamos que no se puede
+                                          "unlikear").
+
+                              Respuesta     En el mapper se emite [id tweet original, likes]. Luego en cada Reducer
+                              seleccionada: se mantiene una variable con la cantidad de likes vista hasta el
+                                            momento. Si la cantidad de likes que se recibe para un par [id, likes] es
+                                            mayor que la que se tiene hasta el momento, se actualiza esa variable
+                                            con la nueva cantidad de likes. Al nalizar, se retorna el id con el valor
+                                            de esa variable como valor. Es necesario realizar en un Collator un
+                                            ordenamiento de los pares [id, likes] resultado del Reducer para
+                                            obtener el ranking ordenado.
+                              Respuesta
+                              correcta:
+
+
+
+
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_90605_1&course_id=_8100_1&content_id=_139508_1&outcome_id=_96290_1&out…   3/9
+
+===== PAGINA 24 =====
+
+19/2/2019                                                Revisar envío de prueba: Final Diciembre 18-02 – (20182Q...
+
+                                               Mapper:
+
+                                               Se emite como clave el tweet original y como valor la cantidad de likes
+                                               del mismo.
+
+                                               El reducer:
+
+                                               Conserva el valor mayor de likes para el tweet que tiene asignado, al
+                                                nalizar su trabajo emite ese valor como la cantidad de likes para el
+                                               tweet detectado.
+
+                                               Post proceso:
+
+                                               Se requiere ordenar la lista completa por cantidad de likes para
+                                               obtender el ranking
+
+                                               Alternativa: al valor se puede agregar la fecha del re-tweet, en este caso
+                                               se guarda la fecha mayor y el valor de ese momento (esto permitiría
+                                               que funcione aún si hay unlike)
+
+
+
+                              Comentarios Estamos hablando de map reduce genérico por lo que no hay collator.
+                              para
+                              respuesta:
+
+
+
+
+               Pregunta 4                                                                                              1 de 1 puntos
+
+                             ¿Cual es la restricción que presenta Cassandra a la hora de realizar filtros en
+                             sus consultas, porque existe esa restricción y qué desafío se presenta a partir
+                             de esta restricción?
+
+                              Respuesta    Cassandra presenta como restriccion que en el WHERE solo se puede
+                              seleccionada: ltrar por atributos que pertenezcan a la primary key, a menos que se
+                                           ponga ALLOW_FILTERING en true. Presenta esta restriccion debido a
+                                           los indices que mantiene sobre la primary key. El desa o es que no
+                                           tengo tanta exibilidad para realizar queries, requiere una buena
+                                           eleccion de primary key.
+                              Respuesta
+                              correcta:        Cassandra permite realizar ltros solo por los elementos de la primary
+                                               key (se puede evitar esto pero no es recomendado).
+                                               Esta restricción se debe a como indiza la información, cassandra no
+                                               tiene indices si no que indiza por los campos de la primary en le
+                                               system.
+                                               El "problema" es que si sobre la misma data hay que realizar varias
+                                               consultas diferentes probablemente haya que crear diversas tablas. O
+                                               sea hay que hacer "una tabla por query".
+                              Comentarios [No se ha dado ninguna]
+                              para
+                              respuesta:
+
+
+
+
+               Pregunta 5                                                                                              1 de 1 puntos
+
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_90605_1&course_id=_8100_1&content_id=_139508_1&outcome_id=_96290_1&out…   4/9
+
+===== PAGINA 25 =====
+
+19/2/2019                                                Revisar envío de prueba: Final Diciembre 18-02 – (20182Q...
+
+
+                             ¿Cual es el beneficio de poder poner un servicio en estado inactivo en
+                             Activatable?
+
+                              Respuesta     Al poder poner un servicio en estado inactivo, se pueden liberar
+                              seleccionada: recursos del sistema, por ejemplo, memoria, que de otra forma estaría
+                                            siendo utilizada de forma ociosa, porque puede haber periodos de
+                                            inactividad en los cuales ningun cliente solicite el servicio pero aún así
+                                            éste se encuentre instanciado y consumiento recursos.
+                              Respuesta
+                              correcta:        El principal bene cio es poder liberar recursos que no se están
+                                               utilizando, para que otros servicios los puedan usar
+                              Comentarios [No se ha dado ninguna]
+                              para
+                              respuesta:
+
+
+
+
+               Pregunta 6                                                                                              0,5 de 0,5 puntos
+
+                             Indicar Verdadero o Falso La siguiente interfaz puede ser utilizada para un
+                             servicio remoto
+
+
+
+                                    public interface Service extends Remote {
+                                        public double getTime() throws
+                                    RemoteException;
+                                        public String echo(String message) throws
+                                    RemoteException;
+                                        public double add(int number1, int number2)
+                                     throws RemoteException;
+                                    }
+
+
+
+
+                              Respuesta seleccionada:           Verdadero
+                              Respuestas:                       Verdadero
+                                                                Falso
+
+
+
+
+               Pregunta 7                                                                                              0,5 de 0,5 puntos
+
+                             ¿Cuál es la utilidad de agregar la variable serialVersionUID en una clase Serializable?
+
+                              Respuesta     La utilidad es que permite detectar cambios en clases mediante el
+                              seleccionada: serialVersionUID que funciona como una especie de versionado. Si las
+                                            versiones no coinciden, se lanzará una excepción.
+                              Respuesta
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_90605_1&course_id=_8100_1&content_id=_139508_1&outcome_id=_96290_1&out…   5/9
+
+===== PAGINA 26 =====
+
+19/2/2019                                                Revisar envío de prueba: Final Diciembre 18-02 – (20182Q...
+
+                              correcta:        Permite controlar las versiones de las clases que tienen el cliente y el
+                                               servidor para ver si las mismas son compatibles. Si varia el valor no son
+                                               compatibles y el sistema falla
+                              Comentarios [No se ha dado ninguna]
+                              para
+                              respuesta:
+
+
+
+
+               Pregunta 8                                                                                                 1 de 1 puntos
+
+                             ¿Cómo es el pasaje de parámetros en RMI para los siguientes tipos de parámetros?
+
+                                     Objetos No Remotos
+                                     Objetos Remotos
+
+                              Respuesta            En el caso de objetos no remotos, éstos deben ser serializables y se
+                              seleccionada:        pasan por valor.
+                                                   En el caso de objetos remotos, éstos deben declararse a traves de
+                                                   su interfaz remota y se pasan siempre por referencia.
+                              Respuesta
+                              correcta:
+                                                           Objetos No Remotos: Se pasan por valor por lo que deben
+                                                           implementar Serializable.
+                                                           Objetos remotos: Se pasan por referencia, por lo cual deben
+                                                           ser exportados y implementar Remote
+
+
+
+                              Comentarios     [No se ha dado ninguna]
+                              para respuesta:
+
+
+
+
+               Pregunta 9                                                                                              0,5 de 0,5 puntos
+
+                             Indicar que signi ca que un sistema de store cumpla con el modelo de consistencia
+                             eventual.
+
+                              Respuesta     El modelo de consistencia eventual indica que al escribir un dato, y de
+                              seleccionada: no mediar ninguna operación en el medio que modi que dicho dato,
+                                            eventualmente todas las réplicas van a coincidir en el valor de este
+                                            nuevo dato
+                              Respuesta            [Ninguna]
+                              correcta:
+                              Comentarios [No se ha dado ninguna]
+                              para
+                              respuesta:
+
+
+
+
+               Pregunta 10                                                                                             0,5 de 0,5 puntos
+
+                             Explicar que implica la capacidad de elasticidad que puede tener un cluster de
+                             trabajo o store distribuido
+
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_90605_1&course_id=_8100_1&content_id=_139508_1&outcome_id=_96290_1&out…   6/9
+
+===== PAGINA 27 =====
+
+19/2/2019                                                Revisar envío de prueba: Final Diciembre 18-02 – (20182Q...
+
+                              Respuesta     La capacidad de elasticidad es cuan fácil es para un cluster agregar o
+                              seleccionada: quitar nodos y permitirles que participen de las operaciones del cluster
+                                            sin tener que dejar al cluster o ine.
+                              Respuesta
+                              correcta:        Elasticidad es la propiedad que indica que un nodo puede ser agregado
+                                               o removido de un cluster sin necesidad de apagar al cluster y que de
+                                               manera transparente se realizen todas las operaciones necesarias para
+                                               soportar al nuevo nodo (redistribución de particiones, réplicas, etc).
+                              Comentarios [No se ha dado ninguna]
+                              para
+                              respuesta:
+
+
+
+
+               Pregunta 11                                                                                              1 de 1 puntos
+
+                             Explique el concepto de Split Brain. ¿Puede ocurrir utilizando el framework
+                             Hazelcast? Si es así, ¿cómo?
+
+                              Respuesta     Split Brain sucede cuando un cluster por problemas de comunicación
+                              seleccionada: se divide en dos partes autonomas. El problema que tiene esto es que
+                                            las dos partes siguen funcionando y pueden recibir actualizaciones de
+                                            los datos. Cuando esas dos partes se vuelven a unir, hay que decidir
+                                            como realizar el merge de los datos. En Hazelcast puede ocurrir si los
+                                            nodos del cluster estan en dos redes distintas pero conectadas ente
+                                            si, y se pierde la conectividad entre las dos redes.
+                              Respuesta
+                              correcta:        Split brain se provoca cuando un cluster se parte en dos por algún
+                                               problema de comunicación de red. Esto provoca que cada parte del
+                                               cluster comience a actuar como un cluster independiente recibiendo
+                                               escrituras y lecturas.
+                                               Si en algún momento el problema de comunicación se resuelve y las
+                                               partes vuelven a verse surge el potencial problema de como mergear
+                                               las escrituras que con ictuan en cada parte del cluster.
+                                               Esto se puede dar en hazelcast y el framework tiene con guración para
+                                               poder inidcarle como resolver estos con ictos
+                              Comentarios [No se ha dado ninguna]
+                              para
+                              respuesta:
+
+
+
+
+               Pregunta 12                                                                                             0 de 0,5 puntos
+
+                             En hazelcast por defecto ¿Cómo se selecciona al nodo dueño de una partición?
+
+                              Respuesta     Se utiliza la tecnica consistent hashing para determinar que partición
+                              seleccionada: va a que nodo, y por lo tanto que nodo es owner de cada partición. Lo
+                                            mismo sucede en el caso de las réplicas para backup. Si un nodo owner
+                                            se cae, entonces el nodo que guardaba la replica de la partición
+                                            perdida, pasa a ser owner de la partición.
+                              Respuesta
+                              correcta:
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_90605_1&course_id=_8100_1&content_id=_139508_1&outcome_id=_96290_1&out…   7/9
+
+===== PAGINA 28 =====
+
+19/2/2019                                                Revisar envío de prueba: Final Diciembre 18-02 – (20182Q...
+
+                                               Las particiones son distribuidas uniformemente entre los nodos del
+                                               cluster por lo que cada uno
+                                               recibe (cantidad_particiones/cantidad_ nodos) particiones.
+
+                                               La relación partición ->owner se guarda en una tabla de
+                                               particiones, replicada por los nodos del cluster.
+
+
+
+                              Comentarios Responde como se elige el dueño del dato, no de la partición, que es lo
+                              para        que se pidió)
+                              respuesta:
+
+
+
+
+               Pregunta 13                                                                                             1 de 1 puntos
+
+
+
+
+                             Una empresa que distribuye sus productos en distintas ciudades del mundo
+                             cuenta con datos correspondientes a las ventas que se registraron durante
+                             cierto período en las mismas. Cada valor del conjunto tiene la siguiente
+                             estructura:
+                                                        “dd/mm/yyyy-ciudad” valorMontoVenta
+
+                                    Ejemplo: '10/10/2015­Granada' 4000.30 significa que el 10 de
+                             Octubre del 2015 en la ciudad de Granada las ventas fueron de 4000.30 pesos.
+                             Y hay un "registro" único para cada par día y ciudad.
+                                       Sin codificar, indique en palabras:
+                                          a. ¿Cuáles serían el comportamiento del Mapper y la clave y el valor
+                                             que emite?
+                                          b. ¿Cuál sería el comportamiento del Reducer para obtener el valor
+                                             final?
+                                   Para la siguiente query implementanda en utilizando Map Reduce:
+
+                                             Calcule para cada ciudad cual fue el año con mayor monto de
+                                   ventas
+
+                              Respuesta     En el mapper se emite [ciudad, (año, valorMontoVenta)]. Es decir, como
+                              seleccionada: clave la ciudad extraida de "dd/mm/yyyy-ciudad", y como valor un par
+                                            que contiene el año, extraido del mismo string, y el
+                                            valorMontoVenta. Luego en el Reducer, se puede tener un mapa año ->
+                                            valor. Para cada [ciudad, (año, valorMontoVenta)] que llega, me jo en
+                                            el mapa si el año ya esta presente. Si esta presente, actualizo el valor
+                                            de esa entrada del mapa con la suma del valor que habia mas el valor
+                                            que me llego. Si no estaba presente, inserto en el mapa una entrada
+                                            con año -> valorMontoVenta. Al terminar el reducer, busco en el mapa
+                                            cual fue el año con mayor monto de ventas y retorno la ciudad con ese
+                                            año.
+                              Respuesta
+                              correcta:
+
+
+
+
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_90605_1&course_id=_8100_1&content_id=_139508_1&outcome_id=_96290_1&out…   8/9
+
+===== PAGINA 29 =====
+
+19/2/2019                                                Revisar envío de prueba: Final Diciembre 18-02 – (20182Q...
+
+                                               Mapper:
+                                               Emite como clave: la ciudad y como valor un par año (extraido de la
+                                               fecha) y monto de ventas.
+                                               Reducer:
+                                               El reducer acumula en un mapa con clave el año y con valor la suma de
+                                               los montos para dicho año.
+                                               Al nalizar:
+                                               El reducer emite el año con mayor monto de los que están en el mapa
+                                               (recorre el mismo bucando la clave con mayor valor.
+
+                                               Alternativa: Emitir ciudad y año como clave y como valor montos. El
+                                               reducer suma los motos y los emite y en un post proceso se selecciona
+                                               para cada ciudad cual es el año con mayor monto
+                              Comentarios [No se ha dado ninguna]
+                              para
+                              respuesta:
+            martes 19 de febrero de 2019 17h'22 ART
+
+
+
+                                                                                                                             ← Aceptar
+
+
+
+
+https://campus.itba.edu.ar/webapps/assessment/review/review.jsp?attempt_id=_90605_1&course_id=_8100_1&content_id=_139508_1&outcome_id=_96290_1&out…   9/9
+

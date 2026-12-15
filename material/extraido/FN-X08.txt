@@ -1,0 +1,665 @@
+FUENTE: FN-X08
+TITULO: Preguntas de finales 2017-2021 resueltas por alumnos (Marti y Justi)
+ORIGINAL: material/externo/finales/pod-finales-2017-2021-marti-justi.pdf
+PAGINAS: 10
+
+===== PAGINA 1 =====
+
+        Final
+        2018-07-04
+             Partiendo de una lista de Usuario llamada users y utilizando streams y funcionalidades de Java 8, indicar: El
+             número de usuarios por barrio para los usuarios que viven en la ciudad “Córdoba” del país “Argentina”. En caso
+             de que el usuario no tenga un barrio definido, indicar al barrio como "Desconocido".
+
+
+         users.stream()
+           .map(Usuario::getVivienda)
+           .filter((vivienda) -> Objects.notNull(vivienda) && vivienda.getPais().equals("Argentina") && vivienda.getProvincia().equals("Cordoba
+           .collect(Collectors.toMap(v -> v.getBarrio().orElse("Desconocido"),v->1,Integer::sum))
+
+
+
+
+             Código en Java 8. Indicar el error
+
+
+         ...
+         final List<String> list = Arrays.asList("John","Paul","Ringo","George");
+         int sum = 0;
+         list.forEach(e -> {
+           sum += e.length();
+         });
+         System.out.println(sum);
+         ...
+
+
+
+
+        En una lambda no puedo modificar variables por afuera. La variable utilizada dentro del lambda debe ser declarada como final
+        o effectively final (no volverla a cambiar)
+
+             Ejercicio lockCounterlock. V o F. Ningún otro código puedo modificar la la variable lockCounterlock
+
+
+         public class Servlet {
+           private Object lockCounterLock;
+           private int counter;
+
+             public void responseRequest(Request request) {
+               ...
+               synchronized(lockCounterLock){
+                 ...
+                 counter++;
+               }
+               ...
+             }
+
+             public synchronized int getCount(){
+               return counter;
+             }
+         }
+
+
+
+
+        Falos. Ningún otro método que acceda al método responseRequest van a poder aumentar el contador. No garantiza que
+        ningún otro código de la clase pueda modificar la variable lockCounterLock ya que en el get no se le pasa la instancia para
+        lockear.
+
+             Función Combiner
+
+        Es una operación intermedia que se realiza entre el map y el reduce que sirve para optimizar la cantidad de datos que se
+        envían a través de la red.
+
+             Modelo de consistencia eventual.
+
+        Dado una escritura, si no hay una actualización, todas las réplicas de la BDD tendrán eventualmente el último valor escrito.
+
+             Split Brain en Hazelcast.
+
+        Split brain se provoca cuando un cluster se parte en dos por algún problema de comunicación de red. Esto provoca que cada
+        parte del cluster comience a actuar como un cluster independiente recibiendo escrituras y lecturas.
+
+
+
+
+Final                                                                                                                                             1
+
+===== PAGINA 2 =====
+
+        Si en algún momento el problema de comunicación se resuelve y las partes vuelven a verse surge el potencial problema de
+        cómo mergear las escrituras que conflictúan en cada parte del cluster. Esto se puede dar en hazelcast y el framework tiene
+        configuración para poder indicarle cómo resolver estos conflictos.
+
+            Calcular el monto promedio de ventas diario para cada año y ciudad
+
+        Mapper: emite clave → fecha-ciudad, valor → monto
+
+        Reducer: suma el monto para cada clave y emite el valor dividido por 365
+
+            Ejercicio de twitter. Por cada hashtag cuantas veces fue tweeteado
+
+        Mapper: emite (hashtag, id original)
+
+        Reducer: emite (hashtag, cantidad de tweets)
+
+        No se requiere post procesamiento
+
+            Proceso para cuando un RMID recibe un mensaje para un servicio registrado pero no activo.
+
+        El RMID recibe el servicio que se requiere, se lo pasa al Activator asociado. Éste busca al Activation Group y lo pone a
+        ejecutar dentro de una JVM para controlar el ciclo de vida de sus Servants. El Activation Group recibe el pedido del servant y
+        lo crea dentro de su JVM. Lo activa o desactiva de acuerdo a las necesidades del sistema.
+
+            Interfaz remota
+
+        La interfaz debe ser pública y extender de Remote
+
+        Todo método de dicha interfaz debe lanzar (como mínimo) una excepción RemoteException
+        Todo objeto que sea parámetro o devuelto por un método remoto debe ser serializable (built-in lo son)
+
+        Todo objeto remoto utilizado como parámetro o valor de retorno debe ser declarado a través de su interfaz remota
+
+            Servicio de RMI con UnicastRemoteObject y RMIRegistry para registrar visitas y contarlas.
+
+        Los clientes A y B tienen la referencia al servant, así que no la pierden cuando el Registry se cae. Pueden consultar bien. El
+        cliente C no tenía la referencia, se la pide al Registry, pero como éste no hizo rebind con el servant, no tiene la referencia y no
+        puede pasársela.
+
+            At least once.
+
+        Un cliente envía un mensaje al servidor y espera una respuesta. Si después de determinado tiempo no la tiene, lo envía otra
+        vez. Se puede llegar a ejecutar más de una vez, pero siempre al menos una.
+
+            Pasaje de parámetros en RMI.
+
+        Objetos no remotos: Se pasa por valor. El middleware lo serializa y deserializa.
+
+        Objetos remotos: Se exporta y se envía al cliente una referencia al objeto.
+
+
+        2019-07-04
+            Teorema CAP.
+
+        Componentes:
+
+            Consistencia: Todas las réplicas de un dato tiene el mismo (y último) valor escrito al momento de cualquier lectura.
+
+            Disponibilidad: Todos los nodos del cluster están disponibles para atender requests.
+
+            Particionamiento: El sistema permite que la info esté particionada y pueda soportar la falla de un nodo.
+
+        El teorema indica que no se pueden tener las 3 cosas juntas. Como las herramientas distribuidas requieren partición,
+        generalmente se debe elegir entre disponibilidad y consistencia.
+
+            Estrategia de Cassandra para la escritura y replicación de un dato.
+
+        El nodo que recibe el pedido de escritura se convierte en coordinador de la escritura. Calcula mediante la fórmula de
+        replicación quien es el nodo owner del dato y a quien se le debe asignar las réplicas. Envía los mensajes de escritura y
+        cuando recibe la cantidad de ACKs requeridos por el factor de escritura retorna el mensaje de escritura terminada.
+
+            En Hazelcast, ¿por qué es necesario implementar reset() en un Combiner?
+
+        Como los nodos mapper reutilizan la instancia de combiners para diferentes claves, es necesario utilizar el método reset para
+        limpiar el estado de la clave anterior al comenzar a utilizarlo para una nueva clave.
+
+
+
+
+Final                                                                                                                                         2
+
+===== PAGINA 3 =====
+
+            Ejercicio de twitter. Query top 10 de los usuarios que llegaron a más gente con sus tweets, a partir de los re-
+            tweets del mismo.
+
+        Mapper emite (screen name del autor, cantidad de seguidores del retweet) (+ 1 por el que retwitteó, discutible)
+
+        Reducer suma la cantidad de seguidores. Emite el total de seguidores para cada autor
+        Se requiere procesamiento posterior para ordenar y obtener el top 10.
+
+            Ejercicio stack.
+
+        No es apto para utilizar en un ambiente concurrente porque el peek y el isEmpty no tienen synchronized. (todo lo demás
+        estaba con synchronized excepto esos dos)
+
+            Concepto de leasing del Remote Garbage Collector.
+
+        El algoritmo de leasing utiliza un contador en el servidor para saber la cantidad de instancias remotas, pero estos contadores
+        están atados a un timer. Una vez que se vence se considera el préstamo vencido y la instancia liberada. Para que no se libere
+        es responsabilidad del cliente renovar el contador antes de que se venza.
+
+            ¿Por qué es necesario setear un security manager para poder activar el dynamic class loading?
+
+        Porque correr clases cuya definición está en otro servidor es peligroso. Por eso Java no lo permite por defecto y hay que usar
+        un security manager especial que lo habilite.
+
+            RMI con Activable. El servicio está funcionando y hay clientes solicitando servicios. De pronto se cae el RMID Se
+            vuelve a levantar el RMID pero no se ejecuta el Server. Los clientes que venían consumiendo el servicio podrán
+            seguir consumiéndolo?
+
+        Si, debido a que Activable está preparado para este caso. Al correr el server se envió como levantar el servant y esta
+        información se persiste más allá de que el RMID se caiga, por lo que cuando el mismo es levantado y recibe el primer request
+        para el servant, se encarga de levantar al mismo (y al activation group si es necesario).
+
+            Forma de sincronización directamente sobre métodos enteros de una clase.
+
+        Este tipo de sincronización hace que el servicio sea serial y no pueda recibir llamadas concurrentes. Cada cliente debe
+        esperar a que todos los que llegaron antes terminen. Hace que no sea eficiente en la mayoría de los casos. Se puede justificar
+        este tipo de sincronización si los métodos hacen cosas simples, y no tardan mucho.
+
+
+        2019-02
+            Para el siguiente código indique si el mismo es apto para utilizar en un ambiente concurrente. Justifique en
+            ambos casos y en caso de no serlo propongo una solución.
+
+        La clase es inmutable por lo que se puede considerar thread safe. Inmutable: variables privadas y final, no hay setters,
+        devuelve una copia y no el objeto actual modificado.
+
+            Ejercicio twitter. El ranking de tweets por su cantidad de likes.
+
+        Mapper: emite (id de tweet original, likes del tweet)
+        Reducer: se queda con la cantidad mayor de likes que tuvo un tweet, emite (id del tweet original, max likes del tweet)
+
+        Post procesamiento: ordenar de mayor a menor
+
+            ¿Cuál es el beneficio de poder poner un servicio en estado inactivo en Activatable?
+
+        El principal beneficio es poder liberar recursos que no se están utilizando, para que otros servicios los puedan usar.
+
+            Indicar Verdadero o Falso La siguiente interfaz puede ser utilizada para un servicio remoto
+
+        Extiende de Remote, tiene RemoteException, es publica, los parámetros son built-in entonces son serializables.
+
+            Utilidad de serialVersionUID en una clase Serializable.
+
+        Permite controlar las versiones de las clases que tienen el cliente y el servidor para ver si las mismas son compatibles. Si varía
+        el valor no son compatibles y el sistema falla.
+
+            Capacidad de elasticidad de un cluster (store distribuido).
+
+        Es la propiedad que indica que un nodo puede ser agregado o removido de un cluster sin necesidad de apagar el cluster y que
+        de manera transparente se realicen todas las operaciones necesarias para soportar al nuevo nodo.
+
+            Para cada cuidada cual fue el año con mayor ventas
+
+
+
+
+Final                                                                                                                                        3
+
+===== PAGINA 4 =====
+
+        Mapper: emite (año-cuidad, monto)
+        Reducer: emite (año-ciudad, suma montos)
+        Post procesamiento: elijo el año con mayor suma para cada ciudad
+
+
+        2017-12
+             Partiendo de una lista de Usuario llamada users y utilizando streams y funcionalidades de Java 8, resolver: Se
+             requiere un único string con los nombres de usuarios en minúsculas, ordenados ascendentemente, sin repetidos
+             y separados por comas.
+
+
+         users.stream()
+           .map(u -> u.getName().toLoweCase())
+           .sorted(String::compareTo).distinct().reduce((a+b)-> a + ',' + b).orElse("")
+
+
+
+
+             Por qué usar un servidor de nombres permite que los servicios hechos en RMI garanticen la transparencia de
+             ubicación.
+
+        Transparencia de ubicación se refiere a que el usuario no sepa la ubicación exacta del servidor. Tener un servidor de nombres
+        provee una abstracción entre el usuario y los servicios. El usuario, para poder conectarse al servicio, le pedirá al servidor de
+        nombres la referencia al server.
+
+             Indicar si al utilizar el RMI Registry se está generando un sistema que respeta la Transparencia de Fallas.
+
+        El uso específico del RMI Registry no nos dice nada acerca de la transparencia de fallas, pero al usar RMI Registry podemos
+        asumir que se está usando RMI, que hace que exista un Single Point of Failure, por lo tanto el usuario puede enterarse de
+        fallas en caso de que hubiera. Justamente el concepto de transparencia de fallas dice que el usuario no debe enterarse de los
+        errores.
+
+             CountingFactorizer implements Servlet. Ambiente concurrente?
+
+        No, porque hace ++count que, al ser un Long, devuelve una nueva instancia del objeto, pierde el efecto del synchronized
+        colocado. Se puede declarar la variable como atómica (AtomicLong), o se pueden hacer los métodos synchronized.
+
+             Ejercicio de usuarios con Java 8. Cantidad de usuarios menores de edad agrupados por provincia.
+
+
+         users.stream()
+           .filter((user) -> user.getAge() < 18 && user.getVivienda() != null)
+           .collect(Collectors.toMap(u -> u.getVivienda().getProvincia(), v->1, Integer::sum))
+
+
+
+
+        2018-07-04
+             Restricción que presenta Cassandra a la hora de realizar filtros en sus consultas.
+
+        Cassandra permite realizar filtros solo por los elementos de la primary key. Esta restricción se debe a como inicializa la info,
+        Cassandra no tiene índices si no que indiza por los campos de la primary en el file system. El problema es que si sobre la
+        misma data hay que realizar varias consultas diferentes, probablemente haya que crear diversas tablas. “Una tabla por query”.
+
+
+        2021-02
+             Una instancia de la siguiente clase se quiere usar para compartir entre threads, los potenciales valores de
+             estados de una aplicación. Indicar, si existen, cuáles son los riesgos de utilizar dicha instancia y las posibles
+             soluciones para mitigar los problemas indicados.
+
+
+         public class States {
+
+             private final String[] states = new String[] {"UNK", "NEW", "RUNNING", "DONE"};
+
+             public String[] getSates(){
+               return states;
+             }
+         }
+
+
+
+
+        El devolver “states” de una puede generar problemas si hay muchos threads. Una posible solución es devolver una copia o
+        agregar syncronized para evitar inconsistencias en las lecturas/escrituras.
+
+
+
+
+Final                                                                                                                                      4
+
+===== PAGINA 5 =====
+
+            Supongamos un sitio de reviews de películas que modela sus datos. Indicar el reviewer ochentoso mas popular
+            donde ...
+
+        Mapper: Agarra las peliculas de los 80s, emite (username,likes)
+        Reducer: Suma de likes por usuario, emite (username, likes totales)
+
+        Post procesamiento: ordenar de mayor a menor por likes
+
+
+        EXTRAS
+            En Hazelcast por defecto ¿Cómo se selecciona al nodo dueño de una partición?
+
+        Las particiones son distribuidas uniformemente entre los nodos del cluster por lo que cada uno recibe
+        (cantidadDeParticiones/cantidadDeNodos) particiones.
+        La relación partición -> owner se guarda en una tabla de particiones, replicada por los nodos del cluster.
+        El nodo más viejo es el Coordinador y genera esa tabla.
+
+            Indicar qué significa que un cliente utilice server side pushing.
+
+        El cliente le pasa al servidor un callback para que este le indique cuando termina de ejecutar la request. Esta estrategia es no
+        bloqueante porque el cliente puede seguir procesando mientras espera la respuesta del servidor.
+
+            Algoritmo de Distributed Garbage Collector para Remote Garbage Collector.
+
+        Busca la cantidad de referencias que tiene un objeto. Es un trabajo difícil ya que algunos están referenciados remotamente,
+        pero los cuenta y elimina aquellas que no están siendo utilizadas por nadie.
+
+            Función del stub en un ambiente RMI.
+
+        Actúa como proxy en el cliente. Implementa los mismos métodos de la interfaz remota, por lo que se encarga de recibir el
+        pedido del cliente y pasarlo al servidor, precisamente, al Skeleton del servidor que se comunica con el Servant- Esperará la
+        respuesta para luego recibirla y pasársela al cliente.
+
+            Indicar cuál es la función de los siguientes elementos en un ambiente RMI: Interfaz remota y Servant
+
+        La interfaz remota es la que define qué funcionalidad tendrá el objeto remoto. Define los métodos que tiene que implementar si
+        o si el objeto remoto.
+        El Servant es el objeto remoto, que es el que implementa la interfaz remota y luego será publicado para que un cliente remoto
+        lo pueda consumir.
+
+            Explicar la estrategia que utiliza RMI para lograr que el llamado a los métodos remotos cumpla la transparencia de
+            acceso requerida por la ISO.
+
+        La transparencia de acceso se cumple por diseño. Las llamadas son a través de interfaces que "parecen" locales, se utilizan
+        middlewares para ocultar la comunicación por red y hasta los llamados a métodos remotos son bloqueantes igual que los
+        llamados locales.
+
+
+
+
+Final                                                                                                                                      5
+
+===== PAGINA 6 =====
+
+     EJERCICIOS PRÁCTICOS
+     En los constructores no hace falta synchronized
+
+     Si identifico cual es la clave y valor de salida del reducer → puedo decir cual es
+     la clave de salida del mapper
+
+           Partiendo de una lista de Usuario llamada users y utilizando streams y funcionalidades de Java 8, indicar: El
+           número de usuarios por barrio para los usuarios que viven en la ciudad “Córdoba” del país “Argentina”. En caso
+           de que el usuario no tenga un barrio definido, indicar al barrio como "Desconocido".
+
+
+       users = list(usuarios)
+
+       users.stream()
+         .map(Usuario::getVivienda)
+         .filter((vivienda) -> Objects.notNull(vivienda) && vivienda.getPais().equals("Argentina") && vivienda.getProvincia().equals("Cordoba
+         .collect(Collectors.toMap(v -> v.getBarrio().orElse("Desconocido"),v->1,Integer::sum))
+
+
+
+
+           Código en Java 8. Indicar el error
+
+
+       ...
+       final List<String> list = Arrays.asList("John","Paul","Ringo","George");
+       int sum = 0;
+       list.forEach(e -> {
+         sum += e.length();
+
+       });
+       System.out.println(sum); --> te devuelve 0, adentro de la lam
+       ...
+
+
+
+
+     En una lambda no puedo modificar variables por afuera. La variable utilizada dentro del lambda debe ser declarada como final
+     o effectively final (no volverla a cambiar)
+
+
+
+           Ejercicio lockCounterlock. V o F. Ningún otro código puede modificar la variable lockCounterlock
+
+
+       public class Servlet {
+         private Object lockCounterLock;
+         private int counter;
+
+           public void responseRequest(Request request) {
+             ...
+             synchronized(lockCounterLock){
+               ...
+               counter++;
+             }
+             ...
+           }
+
+           public synchronized int getCount(){
+             return counter;
+           }
+       }
+
+
+
+
+     Ningún otro método que acceda al método responseRequest van a poder aumentar el contador. No garantiza que ningún otro
+     código de la clase pueda modificar la variable lockCounterLock ya que en el get no se le pasa la instancia para lockear.
+
+     F. porque se podría llegar a modificar el lockCounterLock
+
+
+
+
+EJERCICIOS PRÁCTICOS                                                                                                                            1
+
+===== PAGINA 7 =====
+
+         Empresa que distribuye productos en ciudades. Tiene datos así: dd/mm/yy-ciudad valorMontoVenta. Query
+         calcular el monto diario de ventas promedio para cada año por ciudad.
+
+     Mapper: emite clave → año-ciudad, valor → monto
+
+     Reducer: suma el monto para cada clave y emite el valor dividido por 365
+     No se requiere procesamiento posterior.
+
+
+
+
+         Ejercicio de twitter. Por cada hashtag cuantas veces fue tweeteado
+
+     Mapper: emite (hashtag, id original)
+
+     Reducer: emite (hashtag, cantidad de tweets)
+
+     No se requiere post procesamiento
+
+
+
+         Ejercicio de twitter. Query top 10 de los usuarios que llegaron a más gente con sus tweets, a partir de los re-
+         tweets del mismo.
+
+     Mapper emite (screen name del autor, cantidad de seguidores del retweet) (+ 1 por el que retwitteó, discutible)
+     Reducer suma la cantidad de seguidores. Emite el total de seguidores para cada autor
+
+     Se requiere procesamiento posterior para ordenar y obtener el top 10.
+
+
+     mapper: [usuario del tw original, cantidad seguidores del usuario del retweet]
+
+     reducer:
+
+         suma cantidad de seguidores (lo que hace el reducer)
+
+         emite: [usuario, total cantidad de seguidores]
+
+
+
+         Ejercicio stack.
+
+
+
+
+EJERCICIOS PRÁCTICOS                                                                                                       2
+
+===== PAGINA 8 =====
+
+     No es apto para utilizar en un ambiente concurrente porque el peek y el isEmpty no tienen synchronized. (todo lo demás
+     estaba con synchronized excepto esos dos)
+
+
+
+         Para el siguiente código indique si el mismo es apto para utilizar en un ambiente concurrente. Justifique en
+         ambos casos y en caso de no serlo propongo una solución.
+
+
+
+
+     La clase es inmutable por lo que se puede considerar thread safe. Inmutable: variables privadas y final, no hay setters,
+     devuelve una copia y no el objeto actual modificado.
+
+
+
+         Ejercicio twitter. El ranking de tweets por su cantidad de likes.
+
+     Mapper: emite (id de tweet original, likes del tweet)
+     Reducer: se queda con la cantidad mayor de likes que tuvo un tweet, emite (id del tweet original, max likes del tweet)
+
+     Post procesamiento: ordenar de mayor a menor
+
+
+     mapper —> emite: [id_tuit, likes del tuit]
+
+     reducer: —> suma cantidad de likes
+        —>emite [id_tuit, total cantidad de likes]
+        Post procesamiento: ordenar de mayor a menor
+
+
+
+         Indicar Verdadero o Falso La siguiente interfaz puede ser utilizada para un servicio remoto
+
+
+
+
+EJERCICIOS PRÁCTICOS                                                                                                            3
+
+===== PAGINA 9 =====
+
+     Verdadero
+     Extiende de Remote
+
+     tiene RemoteException
+     es pública
+     los parámetros son built-in entonces son serializables.
+
+
+
+         Para cada cuidada cual fue el año con mayor ventas
+
+     Mapper: emite (año-cuidad, monto)
+     Reducer: emite (año-ciudad, suma montos)
+     Post procesamiento: elijo el año con mayor suma para cada ciudad
+
+
+
+     mapper: [año-ciudad, ventas]
+     reducer: suma ventas
+        emite: [año-ciudad, total de ventas]
+
+
+
+
+         Partiendo de una lista de Usuario llamada users y utilizando streams y funcionalidades de Java 8, resolver: Se
+         requiere un único string con los nombres de usuarios en minúsculas, ordenados ascendentemente, sin repetidos
+         y separados por comas.
+
+
+       users.stream()
+         .map(u -> u.getName().toLoweCase())
+         .sorted(String::compareTo).distinct().reduce((a,b)-> a + ',' + b).orElse("")
+
+       what?
+       distinct() --> para que no haya repetidos
+       .reduce (a+b) what?
+
+
+
+
+         Ejercicio de usuarios con Java 8. Cantidad de usuarios menores de edad agrupados por provincia.
+
+
+       users.stream()
+         .filter((user) -> user.getAge() < 18 && user.getVivienda() != null)
+         .collect(Collectors.toMap(u -> u.getVivienda().getProvincia(), v->1, Integer::sum))
+
+       por que no hay map?
+
+
+
+
+EJERCICIOS PRÁCTICOS                                                                                                      4
+
+===== PAGINA 10 =====
+
+           Una instancia de la siguiente clase se quiere usar para compartir entre threads, los potenciales valores de
+           estados de una aplicación. Indicar, si existen, cuáles son los riesgos de utilizar dicha instancia y las posibles
+           soluciones para mitigar los problemas indicados.
+
+
+       public class States {
+
+           private final String[] states = new String[] {"UNK", "NEW", "RUNNING", "DONE"};
+
+           public String[] getSates(){
+             return states;
+           }
+       }
+
+
+
+
+     El devolver “states” de una puede generar problemas si hay muchos threads. Una posible solución es devolver una copia o
+     agregar synchronized para evitar inconsistencias en las lecturas/escrituras.
+
+
+
+           Supongamos un sitio de reviews de películas que modela sus datos. Indicar el reviewer ochentoso mas popular
+           donde ...
+
+
+
+
+     Mapper: Agarra las peliculas de los 80s, emite (username,likes)
+     Reducer: Suma de likes por usuario, emite (username, likes totales)
+     Post procesamiento: ordenar de mayor a menor
+
+
+
+
+     mapper:
+
+           tomar las peliculas de los 80s
+
+           emite: [username, likes]
+
+     Reducer:
+
+           sumar likes por usuario
+
+           emite: [username, total likes]
+
+
+
+
+EJERCICIOS PRÁCTICOS                                                                                                           5
+

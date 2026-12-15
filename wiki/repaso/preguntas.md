@@ -157,6 +157,10 @@ Preguntas tomadas en finales, en el formato del examen. El desarrollo y las fuen
 110. En Cassandra, ¿qué decide el factor de replicación y qué decide el nivel de consistencia?
 111. ¿Qué función cumple el combiner en MapReduce y en qué nodo se ejecuta?
 112. Dos threads ejecutan `f1.bow(f2)` y `f2.bow(f1)` sobre una clase `Friend` cuyos `bow` y `bowBack` son `synchronized`. ¿Qué pasa y cómo se corrige?
+113. Un contador `private Long count` se incrementa dentro de `synchronized (count)`. ¿Por qué no es seguro?
+114. Cada registro es un retweet con el id del tweet original y su set de hashtags. ¿Cómo contás cuántas veces se tuiteó, no retuiteó, cada hashtag?
+115. ¿Qué restricción tiene Cassandra para filtrar y qué consecuencia trae al modelar?
+116. ¿Cuáles son los tres componentes de CAP y qué dice el teorema sobre ellos?
 
 ## Respuestas breves
 
@@ -272,3 +276,7 @@ Preguntas tomadas en finales, en el formato del examen. El desarrollo y las fuen
 110. El factor de replicación fija cuántas copias del dato se guardan, en nodos consecutivos del anillo; el nivel de consistencia, cuántas de esas réplicas deben confirmar cada operación. [NS-T01, p. 53] [NS-T01, p. 54]
 111. Funciona como un reducer en el mismo nodo del mapper: acumula los valores de cada clave antes de enviarlos por la red, para no congestionarla. [HZ-T03, p. 8] [HZ-T03, p. 9]
 112. Deadlock: cada thread tiene el monitor de su objeto y espera el del otro para `bowBack`. Se corrige adquiriendo los dos monitores siempre en el mismo orden o con un único lock compartido, que serializa todas las reverencias (inferencia a partir de la espera circular). [PC-T02, p. 26]
+113. `++count` reemplaza el objeto `Long`, así que cada thread puede sincronizar sobre un monitor distinto. Se corrige con un lock `final` o `AtomicLong`. [PC-P02, p. 2] [FN-X09, p. 23]
+114. El mapper emite `(hashtag, idTweetOriginal)` por cada hashtag y el reducer devuelve el tamaño del conjunto de ids; sumar 1 por registro contaría retweets. [FN-X07, p. 4]
+115. El `WHERE` sólo admite campos de la *primary key*; si hay que consultar los mismos datos de varias formas, se diseña una tabla por consulta. [NS-T01, p. 56] [FN-X07, p. 24]
+116. Consistencia, disponibilidad y tolerancia a particiones: no se pueden garantizar las tres a la vez, y como un sistema distribuido necesita la última, se elige entre las otras dos. [NS-T01, p. 8] [FN-X07, p. 8]

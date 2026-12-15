@@ -1,0 +1,159 @@
+FUENTE: FN-X07 (páginas 7 a 20)
+ORIGINAL: material/externo/finales/pod-finales-2018-2021-enunciados.pdf
+NOTA: transcripción manual de las páginas que son imágenes. "Respuesta seleccionada"
+es del alumno; "Respuesta correcta" es la que muestra Campus y "Comentario" es del
+corrector. Se respeta la ortografía de las respuestas de Campus sólo cuando cambia el
+sentido. Las respuestas largas de alumnos están resumidas entre corchetes.
+
+--- p. 7: examen sin fecha, 13 preguntas, sólo enunciados ("Necesita calificación") ---
+[Es el mismo examen que FN-X09, p. 36 a 38, fecha como "2021-12-15".]
+
+1. Una instancia de la siguiente clase se quiere usar para compartir entre threads los
+   potenciales valores de estados de una aplicación. Indicar, si existen, cuáles son los
+   riesgos de utilizar dicha instancia y las posibles soluciones.
+   public class States {
+       private final String[] states = new String[] { "UNK", "NEW", "RUNNING", "DONE" };
+       public String[] getStates() { return states; }
+   }
+2. Clases Usuario (id, vivienda, nombre, edad) y Vivienda (Optional<String> barrio, ciudad,
+   provincia, pais). Con streams de Java 8: cantidad de usuarios menores de edad (18 años)
+   agrupados por provincia, sabiendo que el nombre de la provincia puede tener cualquier
+   combinación de mayúsculas y minúsculas.
+3. Ventas "dd/mm/yyyy-ciudad" valorMontoVenta, un registro único por día y ciudad. Sin
+   codificar: mapper (comportamiento, clave y valor) y reducer para "monto diario de ventas
+   promedio para cada año por ciudad". Todos los años tienen 365 días.
+   Ejemplo de salida: 2015 - CABA: 2305,35 / 2015 - MDZA: 1006 / 2016 - CABA: 4905 / 2016 - MDZA: 999,32
+4. ¿Cuáles son los 3 componentes del teorema CAP y qué indica el teorema de la relación entre
+   ellos para sistemas distribuidos?
+5. ¿Qué es lo que se indica al decir que una base de datos provee consistencia eventual?
+6. Servicio RMI con Activatable: se cae el RMID, se vuelve a levantar, pero no se ejecuta el
+   Server. ¿Podrían los clientes que venían consumiendo el servicio seguir consumiéndolo? Justificar.
+7. Función del Servant en un ambiente RMI.
+8. Función del Servidor de Nombres en un ambiente RMI.
+9. ¿Cómo funciona el algoritmo de leasing de Remote Garbage Collection?
+10. ¿Cómo es el pasaje de parámetros en RMI para objetos no remotos y objetos remotos?
+11. Indicar cuál es la garantía de la semántica At most once.
+12. ¿Cuál es el beneficio de poder poner un servicio en estado inactivo en Activatable?
+13. Sitio de reviews de películas (id, título, director, protagonistas, género, clasificación,
+    fecha de estreno, taquilla, reviews con username, rating, comentario y likes). Para cada job:
+    mapper, clave y valor que emite, reducer, clave y valor que emite, post-procesamiento. Para:
+    "Indicar el reviewer ochentoso más popular donde popularidad es la suma de los likes de los
+    ratings que publicó y 'ochentoso' porque sólo se toman las reviews para películas de los 80s".
+
+--- p. 8 a 20: examen de julio de 2019, 13 preguntas, corregido ---
+[El pie de la p. 20, casi ilegible, dice "sábado 6 de julio de 2019 15h'43 ART": es la fecha
+de impresión. FN-X08, p. 2 lo titula "2019-07-04".]
+
+[p. 8] Pregunta 1 (1 de 1). ¿Cuáles son los 3 componentes del teorema CAP y qué indica el
+teorema de la relación entre ellos para sistemas distribuidos?
+Respuesta correcta:
+- Consistencia: todas las réplicas de un dato tienen el mismo (y último) valor escrito al
+  momento de cualquier lectura.
+- Disponibilidad: todos los nodos del cluster están disponibles para atender requests. No
+  implica que no pueda reportar un error de causarse, simplemente que contesta.
+- Particionamiento: el sistema permite que la información esté particionada entre nodos de un
+  cluster y tenga replicación de manera que pueda soportar fallas en la red.
+El teorema indica que no se puede garantizar las 3 cosas juntas, sólo 2. Como las herramientas
+distribuidas requieren particionamiento, hay que elegir entre una de las otras 2.
+
+[p. 9] Pregunta 2 (0,5 de 1). Explicar la estrategia con que Cassandra realiza la escritura y
+replicación de un dato.
+Respuesta seleccionada: [se escribe en un nodo, que propaga en forma circular a los demás; los
+nodos se mantienen actualizados con Gossip].
+Respuesta correcta: el nodo que recibe el pedido de escritura (y puede ser cualquiera) se
+convierte en coordinador de la escritura. Calcula mediante la fórmula de replicación quién es el
+nodo owner del dato y a quién se le deben asignar las réplicas. Envía los mensajes de escritura
+y cuando recibe la cantidad de ACKs requeridos por el factor de escritura retorna el mensaje de
+escritura terminada.
+Comentario: Gossip es para pasar estado, no escrituras. La escritura la hace el coordinador
+hacia las réplicas, no de manera circular.
+
+[p. 10] Pregunta 3 (1 de 1). Split Brain. ¿Puede ocurrir utilizando Hazelcast? Si es así, ¿cómo?
+Respuesta correcta: se provoca cuando un cluster se parte en dos por algún problema de
+comunicación de red. Cada parte comienza a actuar como un cluster independiente recibiendo
+escrituras y lecturas. Si el problema se resuelve y las partes vuelven a verse, surge el
+potencial problema de cómo mergear las escrituras que conflictúan. Esto se puede dar en
+Hazelcast y el framework tiene configuración para indicarle cómo resolver estos conflictos.
+
+[p. 11] Pregunta 4 (0,5 de 0,5). Qué implica la capacidad de elasticidad de un cluster de trabajo
+o store distribuido.
+Respuesta correcta: la propiedad que indica que un nodo puede ser agregado o removido de un
+cluster sin necesidad de apagar al cluster y que de manera transparente se realicen todas las
+operaciones necesarias para soportar al nuevo nodo (redistribución de particiones, réplicas, etc).
+
+[p. 12] Pregunta 5 (0,5 de 0,5). En Hazelcast, por qué es necesario implementar el método reset()
+al escribir un Combiner.
+Respuesta seleccionada: [el combiner guarda estado; reset lo vuelve a su estado inicial para
+reutilizarlo con otro chunk de pares clave-valor].
+Respuesta correcta: como los nodos mapper reutilizan la instancia de combiners para diferentes
+claves es necesario utilizar el método reset para limpiar el estado de la clave anterior al
+comenzar a utilizarlo para una nueva clave.
+
+[p. 13] Pregunta 6 (1 de 1). Notificaciones de re-tweets: la clave es el id del re-tweet y el
+valor trae screen name del que retuiteó, id del tweet original, screen name del autor, seguidores
+del autor, país, seguidores del que retuiteó, likes del tweet en ese momento, fecha y un set de
+hashtags. Query: "El top 10 de los usuarios que llegaron a más gente con sus tweets, a partir de
+los re-tweets del mismo". Aclaraciones: no es necesario asegurarse de que no se contó a la misma
+persona más de una vez; no tomar en cuenta a los seguidores del autor original.
+Respuesta correcta: el mapper emite screen name del autor del tweet como clave y como valor la
+cantidad de seguidores del que hizo el retweet. Es discutible si no hay que sumar 1 para agregar
+al que retuiteó, cualquiera de los dos casos se considera ok. El reducer suma. Al terminar emite
+el total de seguidores para cada autor. Se requiere procesamiento posterior para ordenar y
+obtener el top 10.
+
+[p. 14] Pregunta 7 (1 de 1). Ventas por día y ciudad: monto diario de ventas promedio para cada
+año por ciudad (365 días).
+Respuesta correcta: el mapper corta de la clave de entrada el año y la ciudad, por lo que emite
+clave año-ciudad y valor monto. El reducer suma los montos para cada año y ciudad. Al terminar
+emite el total/365. No se requiere procesamiento posterior.
+
+[p. 15] Pregunta 8 (0,5 de 0,5). Servlet con lockCounterLock: "synchronized (lockCounterLock) {...}
+indica que ningún otro código de la clase puede modificar la variable lockCounterLock". Falso.
+
+[p. 16] Pregunta 9 (0,5 de 0,5). ¿Es apto para un ambiente concurrente? Justificar y, si no lo
+es, proponer una solución.
+public class Stack {
+    private final String[] elements;
+    private int size;
+    public Stack(final int capacity) { elements = new String[capacity]; }
+    public void push(final String item) { synchronized (elements) { elements[size++] = item; } }
+    public String pop() { synchronized (elements) { return elements[--size]; } }
+    public String peek() { return elements[size - 1]; }
+    public boolean isEmpty() { return size == 0; }
+}
+Respuesta seleccionada: [dice que no habría inconsistencias, pero que isEmpty seguido de pop no es
+atómico; propone operaciones atómicas sincronizadas sobre elements que devuelvan Optional].
+Respuesta correcta: no es apto porque debería usar la misma protección para peek y especialmente
+isEmpty, ya que ambos leen la variable size que está protegida y modificada en push y pop.
+
+[p. 17] Pregunta 10 (1 de 1). ¿Cómo funciona el algoritmo de leasing de Remote Garbage Collection?
+Respuesta correcta: utiliza un contador en el servidor para saber la cantidad de instancias
+remotas, pero esos contadores están atados a un timer; una vez que se vence se considera el
+préstamo vencido y la instancia liberada. Es responsabilidad del cliente renovar el préstamo
+antes de que venza.
+
+[p. 18] Pregunta 11 (0,5 de 0,5). ¿Por qué es necesario setear un security manager para poder
+activar el dynamic class loading?
+Respuesta correcta: porque correr clases cuya definición está en otro servidor es peligroso, por
+lo que debe hacerse con conciencia y sólo donde es enteramente necesario. Java no lo permite por
+defecto y hay que usar un security manager especial que lo habilite.
+
+[p. 19] Pregunta 12 (0 de 1). Servicio RMI con Activatable: se cae el RMID y se vuelve a levantar,
+pero no se ejecuta el Server. ¿Podrían los clientes seguir consumiéndolo?
+Respuesta seleccionada: sí, mientras el Activation Group siga activo, las referencias son válidas.
+Respuesta correcta: sí, Activatable está preparado para este caso. Al correr el server se envió
+cómo levantar el servant y esta información se persiste más allá de que el RMID se caiga; cuando
+se levanta y recibe el primer request, levanta al servant (y al activation group si es necesario).
+Comentario: la respuesta es sí, pero la justificación no es completa. Al caerse el RMID se cayó el
+Activation Group, pero Activatable sabe restaurarlo.
+
+[p. 20] Pregunta 13 (0,5 de 0,5). Servant RMI cuyos dos métodos son públicos, finales y
+synchronized: por qué esa forma de sincronización no es recomendable excepto en casos específicos.
+public class BidServant implements BidService {
+    public final synchronized List<String> listActiveAuctions() throws RemoteException { ... }
+    public final synchronized boolean bid(String auction, double amount) throws RemoteException { ... }
+}
+Respuesta correcta: hace que el servicio sea serial y no pueda recibir llamados concurrentes. Cada
+cliente tiene que esperar a que terminen todos los que llegaron antes. Se justifica cuando los
+métodos son realmente simples, no tardan nada y hacen pocas operaciones; por ejemplo, actualizar
+una variable de instancia y volver.

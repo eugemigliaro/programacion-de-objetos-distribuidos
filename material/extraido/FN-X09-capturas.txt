@@ -1,0 +1,94 @@
+FUENTE: FN-X09 (páginas 21 a 23, 27 y 31 a 35)
+ORIGINAL: material/externo/finales/pod-finales-2017-2021-pat.pdf
+NOTA: transcripción manual de las consignas que son capturas y no están en FN-X07. Las
+capturas de las p. 2 a 20 son de los exámenes de julio de 2018, julio de 2019 y diciembre
+de 2018, que FN-X07 trae enteros.
+
+--- "Diciembre 2017" (capturas de las preguntas 3, 4, 6, 7, 8, 9 y 14) ---
+
+[p. 21] Pregunta 3 (10 de 10). Ventas "dd/mm/yyyy-ciudad" valorMontoVenta: "Calcule para cada
+ciudad cual fue el año con mayor monto de ventas".
+Respuesta del alumno: el mapper emite [ciudad, (año, ventas)]; el reducer acumula en un mapa
+por año y al finalizar devuelve el año de mayor monto.
+[p. 21] Pregunta 4 (5 de 5). Usuario y Vivienda: un único string con los nombres de usuarios en
+minúsculas, ordenados ascendentemente, sin repetidos y separados por comas.
+[p. 22] Pregunta 6 (3 de 10). Servicio RMI con UnicastRemoteObject y RMIRegistry que registra
+visitas. T0: A y B obtienen la referencia al servant. T1: A registra 5 visitas. T2: B obtiene 5.
+T3: el servant se cae. T4: se corre una nueva instancia del server, que instancia y registra el
+servant. Indicar qué sucede cuando T5: A solicita la cantidad; T6: B registra una visita; T7: C
+solicita la referencia al servant y la cantidad.
+[p. 22] Pregunta 7 (5 de 5). BidServant con métodos synchronized (la misma que FN-X07, p. 20).
+[p. 22] Pregunta 8 (5 de 5). Por qué utilizar un servidor de nombres (que no sea el RMI Registry)
+permite que los servicios hechos en RMI garanticen la transparencia de ubicación.
+[p. 23] Pregunta 9 (5 de 5). Si al utilizar el RMI Registry se genera un sistema que respeta la
+transparencia de fallas.
+[p. 23] Pregunta 14 (5 de 5). ¿Es apto para un ambiente concurrente?
+public class CountingFactorizer implements Servlet {
+    private Long count = 0L;
+    public Long getCount() { synchronized (count) { return count; } }
+    public void service(ServletRequest req, ServletResponse resp) {
+        synchronized (count) {
+            // ninguno de los llamados a métodos modifica count.
+            BigInteger i = extractFromRequest(req);
+            BigInteger[] factors = factor(i);
+            ++count;
+            encodeIntoResponse(resp, factors);
+        }
+    }
+}
+Respuesta del alumno: no es apto; ++count crea otra instancia de Long y se pierde el efecto del
+synchronized. Propone un Lock, métodos synchronized o AtomicLong.
+
+--- "Febrero 2020" en el título, "Febrero 2021" en el índice ---
+
+[p. 27] Una instancia de Locker quiere usarse para realizar locks: un usuario pide un lock
+mediante un texto; si no está pedido se devuelve true y si está, false. Indicar si tiene riesgos
+al usarse entre varios threads, cómo puede fallar y una solución.
+public class Locker {
+    private final Map<String, String> locks;
+    public Locker() { locks = new ConcurrentHashMap<>(); }
+    public final boolean lock(final String lockPath) {
+        if (!locks.containsKey(lockPath)) { locks.put(lockPath, "locked"); return true; }
+        return false;
+    }
+    public final void unlock(final String lockPath) {
+        if (locks.containsKey(lockPath)) { locks.remove(lockPath); }
+    }
+}
+[p. 28] Reviews de películas (reviewer ochentoso) y States: las mismas que FN-X07, p. 7.
+
+--- "25-09-2017" (ejercicios 2 a 6; el 1 no está) ---
+
+[p. 31] Ejercicio 2. Evaluar si son correctos para un ambiente concurrente, explicando cómo se
+puede provocar un error, excepción, inconsistencia o mal uso, y proveer una solución.
+a) public class Locker {
+       private Map<String, Lock> locks;
+       public Locker() { locks = new ConcurrentHashMap<>(); }
+       public final boolean lock(final String lockPath) {
+           if (!locks.containsKey(lockPath)) { locks.put(lockPath, new ReentrantLock()); }
+           return false;
+       }
+       public void unlock(final String lockPath) {
+           if (locks.containsKey(lockPath)) {
+               locks.get(lockPath).unlock();
+               locks.remove(lockPath);
+           }
+       }
+   }
+b) States, con el arreglo privado pero no final.
+[p. 32] Ejercicio 3. a) Función de la interfaz remota y del servant en RMI. b) Estrategia de RMI
+para que el llamado a métodos remotos cumpla la transparencia de acceso requerida por la ISO.
+[p. 32] Ejercicio 4. Un objeto callback como parámetro de un método remoto. Indicar cuáles son
+obligatorias: a. extender Remote; b. métodos públicos que lanzan al menos RemoteException;
+c. parámetros y resultados built-in o Serializable; d. exportarlo con
+UnicastRemoteObject.exportObject(object, 0); e. bindearlo en un servidor de nombres.
+[p. 32-33] Ejercicio 5. Servant Activatable con visitCount en memoria. El servicio se publica en
+el RMID y en el servidor de nombres; A llama tres veces a addVisit(); B obtiene 3; se caen el
+RMID y el servidor de nombres; se vuelve a levantar sólo el RMID. Indicar qué sucede cuando A, B
+y un cliente nuevo llaman a getVisitCount().
+[p. 33-35] Ejercicio 6. Implementar con RMI un sistema para fiscalizar una votación: enums
+ElectionParty y ElectionResult; ElectionWatcherService.watchElection(party, handler);
+ElectionWatcherHandler (electionCountingStarted, newBallotForParty, wonElection);
+ElectionCountingService (countingStarted, countBallot, countingEnded). Pide los dos servicios en
+un servant concurrente, las modificaciones para RMI, el servidor, un cliente y repartir las
+clases entre los proyectos server, api y client.

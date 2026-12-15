@@ -37,11 +37,11 @@ Los apuntes 1 a 3 y 6 a 9 son los que más pesan: concurrencia, Hazelcast y MapR
 1. **Leer en orden.** Cada apunte indica sus requisitos; los de la parte 3 se apoyan uno en el otro.
 2. **Contestar la autoevaluación sin abrir las respuestas.** Si una falla, volver a la sección correspondiente.
 3. **Pasar a la práctica.** Cada apunte termina con enlaces a los ejercicios resueltos de [`practica/`](../../practica/README.md) y a la página de [`temas/`](../temas/) del mismo tema.
-4. **Cerrar con los finales.** El formato, qué se repite y las respuestas según las láminas están en [Examen final](../temas/examen-final.md). Los cuatro exámenes completos resueltos por un ex alumno [FN-X06] sirven para practicar con el formato real; las correcciones a esas respuestas están en [Las respuestas de `FN-X06`](../temas/examen-final.md#las-respuestas-de-fn-x06). Las preguntas de repaso están en [Preguntas](../repaso/preguntas.md).
+4. **Cerrar con los finales.** El formato, qué se repite y las respuestas según las láminas están en [Examen final](../temas/examen-final.md). Los cuatro exámenes completos resueltos por un ex alumno [FN-X06] sirven para practicar con el formato real; las correcciones a esas respuestas están en [Las respuestas de `FN-X06`](../temas/examen-final.md#las-respuestas-de-fn-x06). Los de 2018 a 2021 [FN-X07] sirven para ver [qué respuesta da Campus por correcta](../temas/examen-final.md#las-respuestas-correctas-de-campus), salteando RMI. Las preguntas de repaso están en [Preguntas](../repaso/preguntas.md).
 
 ## Lo que más se pregunta
 
-Las preguntas que aparecen en más de un final, ordenadas por cantidad de fuentes, y dónde se explican. Split brain está en los cuatro exámenes completos conocidos. [FN-X01] [FN-X02, p. 10] [FN-X03] [FN-X04] [FN-X05] [FN-X06]
+Las preguntas que aparecen en más de un final, ordenadas por cantidad de fuentes, y dónde se explican. Split brain está en siete de los ocho exámenes completos conocidos, incluidos los cuatro de 2023 en adelante. [FN-X01] [FN-X02, p. 10] [FN-X03] [FN-X04] [FN-X05] [FN-X06] [FN-X07]
 
 | Pregunta | Dónde estudiarla |
 |---|---|

@@ -5,8 +5,8 @@ NOTA: copia del Markdown sin las cuatro imágenes PNG embebidas en base64, que s
 reemplazaron por la transcripción manual del código que muestran (las cuatro son
 código Java, verificado visualmente). Se quitaron los escapes de Markdown. Las
 "Respuesta:" son del ex alumno, no de la cátedra. Los títulos de cada examen
-("Final 1Jul2025", etc.) son los del documento; ver wiki/dudas-y-conflictos.md
-sobre "Final 1Dic2024".
+("Final 1Jul2025", etc.) son los del documento. "Final 1Dic2024" está mal
+fechado: es el final de julio de 2024 (FN-X05); ver wiki/dudas-y-conflictos.md.
 
 **Final 1Jul2025**
 
