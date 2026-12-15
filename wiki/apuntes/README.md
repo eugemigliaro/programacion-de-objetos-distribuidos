@@ -2,6 +2,8 @@
 
 Doce apuntes para aprender la materia de cero, en orden, antes de ponerse a resolver finales. Cada uno explica los conceptos de forma progresiva, con ejemplos y código, cita las láminas de la cátedra (`[ID, p. N]`), dice cómo aparece el tema en los finales y termina con preguntas de autoevaluación con la respuesta escondida.
 
+**¿Ya los leíste o tenés poco tiempo?** [Apuntes de final](apuntes-de-final.md) los condensa en un solo documento orientado a lo que se toma, con respuestas modelo, para leer justo antes de resolver finales.
+
 Las páginas de [`temas/`](../temas/) son resúmenes compactos de referencia; los apuntes son la versión para estudiar. Lo que no sale del material de la cátedra está marcado como *(conocimiento general)* o *(inferencia)*, y las erratas de las láminas remiten a [Dudas y conflictos](../dudas-y-conflictos.md).
 
 ## Orden de estudio
@@ -37,7 +39,7 @@ Los apuntes 1 a 3 y 6 a 9 son los que más pesan: concurrencia, Hazelcast y MapR
 1. **Leer en orden.** Cada apunte indica sus requisitos; los de la parte 3 se apoyan uno en el otro.
 2. **Contestar la autoevaluación sin abrir las respuestas.** Si una falla, volver a la sección correspondiente.
 3. **Pasar a la práctica.** Cada apunte termina con enlaces a los ejercicios resueltos de [`practica/`](../../practica/README.md) y a la página de [`temas/`](../temas/) del mismo tema.
-4. **Cerrar con los finales.** El formato, qué se repite y las respuestas según las láminas están en [Examen final](../temas/examen-final.md). Los cuatro exámenes completos resueltos por un ex alumno [FN-X06] sirven para practicar con el formato real; las correcciones a esas respuestas están en [Las respuestas de `FN-X06`](../temas/examen-final.md#las-respuestas-de-fn-x06). Los de 2018 a 2021 [FN-X07] sirven para ver [qué respuesta da Campus por correcta](../temas/examen-final.md#las-respuestas-correctas-de-campus), salteando RMI. Las preguntas de repaso están en [Preguntas](../repaso/preguntas.md).
+4. **Cerrar con los finales.** Antes de empezar, leer [Apuntes de final](apuntes-de-final.md). El formato, qué se repite y las respuestas según las láminas están en [Examen final](../temas/examen-final.md). Los cuatro exámenes completos resueltos por un ex alumno [FN-X06] sirven para practicar con el formato real; las correcciones a esas respuestas están en [Las respuestas de `FN-X06`](../temas/examen-final.md#las-respuestas-de-fn-x06). Los de 2018 a 2021 [FN-X07] sirven para ver [qué respuesta da Campus por correcta](../temas/examen-final.md#las-respuestas-correctas-de-campus), salteando RMI. Las preguntas de repaso están en [Preguntas](../repaso/preguntas.md).
 
 ## Lo que más se pregunta
 
